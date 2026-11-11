@@ -12,6 +12,8 @@ interface LegalDocProps {
   title: string;
   intro: string;
   sections: LegalSection[];
+  /** Fecha propia de la página; si falta, usa LEGAL.actualizado */
+  updated?: string;
 }
 
 const others = [
@@ -21,7 +23,7 @@ const others = [
 ];
 
 // Plantilla común de las páginas legales: cabecera, índice lateral y texto en columna de lectura.
-export default function LegalDoc({ title, intro, sections }: LegalDocProps) {
+export default function LegalDoc({ title, intro, sections, updated }: LegalDocProps) {
   return (
     <main>
       <PageHeader
@@ -30,7 +32,7 @@ export default function LegalDoc({ title, intro, sections }: LegalDocProps) {
         intro={intro}
         crumbs={[{ label: "Inicio", href: "/" }, { label: title }]}
       >
-        <p className="text-sm text-cream/40">Última actualización: {LEGAL.actualizado}</p>
+        <p className="text-sm text-cream/40">Última actualización: {updated ?? LEGAL.actualizado}</p>
       </PageHeader>
 
       <section className="bg-cream py-16 md:py-20">
