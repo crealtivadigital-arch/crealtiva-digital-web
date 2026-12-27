@@ -28,7 +28,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-navy/80 backdrop-blur-xl backdrop-saturate-150 border-b border-white/[0.08]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-navy/[0.93] backdrop-blur-xl backdrop-saturate-150 border-b border-white/[0.08]">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" aria-label="Crealtiva Digital — Inicio" className="shrink-0">
