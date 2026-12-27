@@ -17,7 +17,7 @@ import IvaNote from "@/components/site/IvaNote";
 import HeroLights from "@/components/site/HeroLights";
 import FAQ from "@/components/FAQ";
 import { formatPrice, getPackages, getPosts, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
-import { IVA_LABEL, STAGES, STAGE_ORDER } from "@/lib/content/format";
+import { finalPrice, IVA_LABEL, STAGES, STAGE_ORDER } from "@/lib/content/format";
 import { wa } from "@/lib/constants";
 
 type Props = { params: Promise<{ linea: string }> };
@@ -59,7 +59,7 @@ export default async function LineaPage({ params }: Props) {
   };
   const quizPkgs: Record<string, QuizPackage> = isMarketing
     ? Object.fromEntries(
-        packages.map((p) => [p.slug, { name: p.name, tagline: p.tagline, price: priceLabel(p), family: familyOf(p.slug).name }]),
+        packages.map((p) => [p.slug, { name: p.name, tagline: p.tagline, price: priceLabel(p), final: finalPrice(p.price), family: familyOf(p.slug).name }]),
       )
     : {};
   const comparePkgs: ComparePackage[] = isMarketing

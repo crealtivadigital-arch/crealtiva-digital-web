@@ -16,7 +16,7 @@ const CREAM = "#F1F1F1";
 
 // Color de cada cara del edificio: techo, izquierda (sombra), derecha (luz), ventanas
 type Skin = { top: string; left: string; right: string; glass: string; glassOpacity: number };
-const SKINS: Record<"teal" | "magenta" | "off" | "dust", Skin> = {
+export const SKINS: Record<"teal" | "magenta" | "off" | "dust", Skin> = {
   teal: { top: "#5CCFD5", left: "#0B5A60", right: "#148C94", glass: "#E4FBFC", glassOpacity: 0.85 },
   magenta: { top: "#FF7DBB", left: "#8E104D", right: "#D81A75", glass: "#FFE6F2", glassOpacity: 0.85 },
   off: { top: "#4A4A70", left: "#25253F", right: "#343455", glass: "#86D3D7", glassOpacity: 0.28 },
@@ -25,7 +25,7 @@ const SKINS: Record<"teal" | "magenta" | "off" | "dust", Skin> = {
 
 const HQ = { x: 200, y: 238 };
 const ORBIT = "M40 226A160 140 0 0 1 360 226A160 140 0 0 1 40 226";
-const PLANE =
+export const PLANE =
   "M195.8 41.3L131.2 147.1L111.2 134.3L91.3 147.1L91.3 125.6Q91.3 121.6 94.46 119.15L163.4 65.6L79.96 108.28Q76.4 110.1 73.14 107.78L53.4 93.7Z";
 
 type Branch = { id: string; name: string; x: number; y: number; floors: number; tone: "teal" | "magenta"; district?: string };
@@ -226,7 +226,7 @@ export default function CityScene({ step, reduced }: { step: number; reduced: bo
 /* ---------------------------------------------------------------- Edificios */
 
 // Edificio isométrico por pisos: cada piso cae en su lugar con un pequeño retraso.
-function Tower({ x, y, w, fh, floors, max, skin, delay = 0 }: { x: number; y: number; w: number; fh: number; floors: number; max: number; skin: Skin; delay?: number }) {
+export function Tower({ x, y, w, fh, floors, max, skin, delay = 0 }: { x: number; y: number; w: number; fh: number; floors: number; max: number; skin: Skin; delay?: number }) {
   const h = w / 2;
   const paint = { transition: "fill 0.8s ease, fill-opacity 0.8s ease" };
   return (
@@ -268,7 +268,7 @@ function Tower({ x, y, w, fh, floors, max, skin, delay = 0 }: { x: number; y: nu
   );
 }
 
-function Label({ x, y, text, tone, strong }: { x: number; y: number; text: string; tone?: string; strong?: boolean }) {
+export function Label({ x, y, text, tone, strong }: { x: number; y: number; text: string; tone?: string; strong?: boolean }) {
   const w = text.length * 6.5 + 14;
   return (
     <g>

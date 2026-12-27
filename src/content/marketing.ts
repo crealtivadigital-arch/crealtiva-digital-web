@@ -199,46 +199,49 @@ export type Answers = {
   history?: "agencia" | "propia" | "no";
 };
 
+// Íconos de línea (components/marketing/QuizIcon.tsx)
+export type QuizIcon = "sprout" | "chart" | "building" | "monitor" | "store" | "both" | "handshake" | "box" | "check" | "build" | "meta" | "music" | "briefcase" | "pin" | "chat" | "plane" | "target" | "steps" | "megaphone" | "user" | "pause";
+
 export const questions: {
   id: keyof Answers;
   title: string;
   hint?: string;
   multi?: boolean;
-  options: { value: string; label: string; emoji: string }[];
+  options: { value: string; label: string; icon: QuizIcon }[];
 }[] = [
   {
     id: "stage",
     title: "¿En qué etapa está tu negocio?",
     options: [
-      { value: "emprendimiento", label: "Emprendimiento", emoji: "🌱" },
-      { value: "crecimiento", label: "Empresa en crecimiento", emoji: "📈" },
-      { value: "consolidada", label: "Empresa consolidada", emoji: "🏢" },
+      { value: "emprendimiento", label: "Emprendimiento", icon: "sprout" },
+      { value: "crecimiento", label: "Empresa en crecimiento", icon: "chart" },
+      { value: "consolidada", label: "Empresa consolidada", icon: "building" },
     ],
   },
   {
     id: "kind",
     title: "¿Cómo es tu negocio?",
     options: [
-      { value: "digital", label: "Negocio digital", emoji: "💻" },
-      { value: "fisico", label: "Físico, con tienda o local", emoji: "🏪" },
-      { value: "ambos", label: "Ambos", emoji: "🔁" },
+      { value: "digital", label: "Negocio digital", icon: "monitor" },
+      { value: "fisico", label: "Físico, con tienda o local", icon: "store" },
+      { value: "ambos", label: "Ambos", icon: "both" },
     ],
   },
   {
     id: "offer",
     title: "¿Qué vendes?",
     options: [
-      { value: "servicios", label: "Servicios", emoji: "🤝" },
-      { value: "productos", label: "Productos", emoji: "📦" },
-      { value: "ambos", label: "Ambos", emoji: "✨" },
+      { value: "servicios", label: "Servicios", icon: "handshake" },
+      { value: "productos", label: "Productos", icon: "box" },
+      { value: "ambos", label: "Ambos", icon: "both" },
     ],
   },
   {
     id: "web",
     title: "¿Tienes página web?",
     options: [
-      { value: "si", label: "Sí, ya tengo", emoji: "✅" },
-      { value: "no", label: "Todavía no", emoji: "🚧" },
+      { value: "si", label: "Sí, ya tengo", icon: "check" },
+      { value: "no", label: "Todavía no", icon: "build" },
     ],
   },
   {
@@ -247,29 +250,29 @@ export const questions: {
     hint: "Puedes marcar más de uno.",
     multi: true,
     options: [
-      { value: "meta", label: "Facebook e Instagram", emoji: "📸" },
-      { value: "tiktok", label: "TikTok", emoji: "🎵" },
-      { value: "linkedin", label: "LinkedIn", emoji: "💼" },
-      { value: "google", label: "Google Business y Maps", emoji: "📍" },
-      { value: "whatsapp", label: "WhatsApp Business", emoji: "💬" },
+      { value: "meta", label: "Facebook e Instagram", icon: "meta" },
+      { value: "tiktok", label: "TikTok", icon: "music" },
+      { value: "linkedin", label: "LinkedIn", icon: "briefcase" },
+      { value: "google", label: "Google Business y Maps", icon: "pin" },
+      { value: "whatsapp", label: "WhatsApp Business", icon: "chat" },
     ],
   },
   {
     id: "pace",
     title: "¿Con qué fuerza quieres establecer tu marca?",
     options: [
-      { value: "3m", label: "Resultados en 3 meses", emoji: "🚀" },
-      { value: "6m", label: "Resultados en 6 meses", emoji: "🎯" },
-      { value: "paso", label: "Consolidar paso a paso", emoji: "🧱" },
+      { value: "3m", label: "Resultados en 3 meses", icon: "plane" },
+      { value: "6m", label: "Resultados en 6 meses", icon: "target" },
+      { value: "paso", label: "Consolidar paso a paso", icon: "steps" },
     ],
   },
   {
     id: "history",
     title: "En los últimos meses, ¿quién ha gestionado tus redes?",
     options: [
-      { value: "agencia", label: "Una agencia de marketing", emoji: "🏷️" },
-      { value: "propia", label: "Yo o mi equipo", emoji: "🙋" },
-      { value: "no", label: "Nadie, aún no las gestionamos", emoji: "⏸️" },
+      { value: "agencia", label: "Una agencia de marketing", icon: "megaphone" },
+      { value: "propia", label: "Yo o mi equipo", icon: "user" },
+      { value: "no", label: "Nadie, aún no las gestionamos", icon: "pause" },
     ],
   },
 ];
