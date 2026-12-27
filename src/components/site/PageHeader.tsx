@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeroLights, { type HeroTone } from "@/components/site/HeroLights";
 
 interface Crumb {
   label: string;
@@ -10,24 +11,17 @@ interface PageHeaderProps {
   title: string;
   intro?: string;
   crumbs?: Crumb[];
+  tone?: HeroTone; // luz de fondo: cambia según la sección
   children?: React.ReactNode;
 }
 
 // Cabecera navy de las páginas internas. El H1 usa Sansation (font-display), según el manual de marca.
-export default function PageHeader({ eyebrow, title, intro, crumbs, children }: PageHeaderProps) {
+export default function PageHeader({ eyebrow, title, intro, crumbs, tone, children }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-navy pt-32 pb-16 md:pb-20">
-      {/* Órbita punteada del isotipo como recurso gráfico, inclinada 22° */}
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute -right-24 -top-10 h-[420px] w-[620px] rotate-[-22deg] text-teal/25"
-        viewBox="0 0 620 420"
-        fill="none"
-      >
-        <ellipse cx="310" cy="210" rx="300" ry="150" stroke="currentColor" strokeWidth="2" strokeDasharray="14 18" />
-      </svg>
+    <section className="relative overflow-hidden surf-navy pt-32 pb-16 md:pb-20">
+      <HeroLights tone={tone} />
 
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="rise relative mx-auto max-w-6xl px-6">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Ruta de navegación" className="mb-6 text-xs text-cream/40">
             <ol className="flex flex-wrap items-center gap-1.5">

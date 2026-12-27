@@ -1,6 +1,6 @@
 import FamilyTabs from "@/components/marketing/FamilyTabs";
 import ProductSheet from "@/components/site/ProductSheet";
-import { formatPrice } from "@/lib/content/format";
+import { formatPrice, IVA_LABEL } from "@/lib/content/format";
 import { families, type FamilyId } from "@/content/marketing";
 import type { Package } from "@/lib/content/types";
 
@@ -8,7 +8,7 @@ import type { Package } from "@/lib/content/types";
 // frente a la familia anterior para que la diferencia entre planes se vea de un vistazo.
 const styles: Record<FamilyId, { band: string; name: string; tagline: string; text: string; addsBox: string; check: string }> = {
   bite: {
-    band: "bg-teal-light",
+    band: "bg-gradient-to-br from-teal-light via-white to-[#d3eef0]",
     name: "text-teal",
     tagline: "text-navy/50",
     text: "text-navy/65",
@@ -16,7 +16,7 @@ const styles: Record<FamilyId, { band: string; name: string; tagline: string; te
     check: "text-teal",
   },
   tasty: {
-    band: "bg-[#fdeef5]",
+    band: "bg-gradient-to-br from-[#fdeef5] via-white to-[#fadbe9]",
     name: "text-magenta",
     tagline: "text-navy/50",
     text: "text-navy/65",
@@ -24,7 +24,7 @@ const styles: Record<FamilyId, { band: string; name: string; tagline: string; te
     check: "text-magenta",
   },
   elemental: {
-    band: "bg-navy",
+    band: "surf-navy",
     name: "text-cream",
     tagline: "text-teal",
     text: "text-cream/65",
@@ -86,7 +86,7 @@ export default function PackageFamilies({ packages, lineName }: { packages: Pack
                     accent={f.id === "tasty" ? "magenta" : "teal"}
                     tabs={list.map((p) => {
                       const pr = formatPrice(p.price);
-                      return { slug: p.slug, label: p.name.replace("Crealtiva ", ""), price: [pr.main, pr.suffix].filter(Boolean).join(" ") };
+                      return { slug: p.slug, label: p.name.replace("Crealtiva ", ""), price: [pr.main, pr.suffix].filter(Boolean).join(" ") + IVA_LABEL };
                     })}
                   >
                     {list.map((p) => (

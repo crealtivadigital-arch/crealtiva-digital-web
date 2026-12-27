@@ -2,6 +2,8 @@
 // Todo sale de lo que incluye cada paquete en el catálogo (services.json); si el catálogo
 // cambia, revisar esta tabla.
 
+import { IVA_LABEL } from "@/lib/content/format";
+
 export type FamilyId = "bite" | "tasty" | "elemental" | "full-house";
 
 export const families: {
@@ -162,11 +164,11 @@ export const compareRows: { label: string; values: Record<string, Cell> }[] = [
   {
     label: "Pauta gestionada",
     values: {
-      "crealtiva-bite-linkedin": "Opcional (+$90 por campaña)",
-      "crealtiva-bite-meta": "Opcional (+$90 por campaña)",
-      "crealtiva-bite-tiktok": "Opcional (+$90 por campaña)",
-      "crealtiva-tasty-popular": "Opcional (+$90 por campaña)",
-      "crealtiva-tasty-business": "Opcional (+$90 por campaña)",
+      "crealtiva-bite-linkedin": `Opcional (+$90${IVA_LABEL} por campaña)`,
+      "crealtiva-bite-meta": `Opcional (+$90${IVA_LABEL} por campaña)`,
+      "crealtiva-bite-tiktok": `Opcional (+$90${IVA_LABEL} por campaña)`,
+      "crealtiva-tasty-popular": `Opcional (+$90${IVA_LABEL} por campaña)`,
+      "crealtiva-tasty-business": `Opcional (+$90${IVA_LABEL} por campaña)`,
       "crealtiva-elemental": "1 campaña en Meta Ads",
       "crealtiva-full-house": "2 campañas en Meta Ads o Google Ads",
     },

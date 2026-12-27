@@ -48,7 +48,7 @@ export default async function Home() {
       <KeyServices lines={lines} />
 
       {projects.length > 0 && (
-        <section className="bg-cream py-20 md:py-28">
+        <section className="surf-cream py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle
               eyebrow="Portafolio"
@@ -71,7 +71,7 @@ export default async function Home() {
       <Differentiators />
 
       {posts.length > 0 && (
-        <section className="bg-cream py-20 md:py-28">
+        <section className="surf-cream py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle
               eyebrow="News"

@@ -105,3 +105,144 @@ body {
   from { opacity: 0; transform: translateX(16px); }
   to { opacity: 1; transform: none; }
 }
+
+/* ───────────────────────── Sistema visual 2027 ─────────────────────────
+   Profundidad por capas de luz sobre los colores de marca (sin cambiar la paleta)
+   y movimiento corto y preciso. Las apariciones al bajar están en site/Motion.tsx. */
+@layer components {
+  /* Fondos: luz difusa + retícula fina + grano que evita las bandas en los degradados */
+  .surf-navy {
+    background-color: var(--navy);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(55% 44% at 88% 46%, rgb(21 154 162 / 0.2), transparent),
+      radial-gradient(45% 38% at 6% 60%, rgb(234 27 126 / 0.1), transparent),
+      linear-gradient(rgb(255 255 255 / 0.026) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.026) 1px, transparent 1px);
+    background-size: 160px 160px, auto, auto, 56px 56px, 56px 56px;
+  }
+  .surf-cream {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(50% 42% at 96% 46%, rgb(21 154 162 / 0.12), transparent),
+      radial-gradient(40% 36% at 2% 62%, rgb(234 27 126 / 0.055), transparent),
+      radial-gradient(rgb(26 26 46 / 0.055) 1px, transparent 1.2px);
+    background-size: auto, auto, 26px 26px;
+  }
+  .surf-white {
+    background-color: #fff;
+    background-image:
+      radial-gradient(50% 38% at 2% 42%, rgb(21 154 162 / 0.085), transparent),
+      radial-gradient(42% 32% at 98% 64%, rgb(134 211 215 / 0.18), transparent);
+  }
+
+  /* Paneles de color: degradado del mismo tono, filo de luz arriba y sombra teñida */
+  .panel-navy { background: radial-gradient(130% 110% at 100% 0%, #26304e 0%, #1a1a2e 52%, #141425 100%); }
+  .panel-teal { background: radial-gradient(130% 120% at 0% 0%, #159aa2 0%, #0d7880 52%, #09595f 100%); }
+  .panel-magenta { background: radial-gradient(130% 120% at 0% 0%, #ee3f93 0%, #d9176f 55%, #ab1159 100%); }
+  .panel-green {
+    background:
+      radial-gradient(70% 120% at 100% 0%, rgb(52 192 200 / 0.45), transparent 65%),
+      radial-gradient(60% 110% at 0% 100%, rgb(26 26 46 / 0.55), transparent 70%),
+      linear-gradient(135deg, #086a61, #005c53);
+  }
+  .edge { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 30px 60px -30px rgb(26 26 46 / 0.6); }
+
+  .grad-teal { background-image: linear-gradient(140deg, #34c0c8, #159aa2 45%, #0d7880); }
+  .grad-magenta { background-image: linear-gradient(140deg, #fc449c, #ea1b7e 45%, #c9176c); }
+
+  /* Titular con luz: solo para la frase clave */
+  .text-grad {
+    background-image: linear-gradient(100deg, #34c0c8, #86d3d7 50%, #34c0c8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Botón principal: relieve y un reflejo que lo cruza al pasar el mouse */
+  .btn-magenta {
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient(140deg, #f0358f, #ea1b7e 45%, #d0176f);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 28px -14px rgb(234 27 126 / 0.75);
+    transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+  }
+  .btn-magenta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.32) 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .btn-magenta:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.32), 0 20px 34px -14px rgb(234 27 126 / 0.85);
+  }
+  .btn-magenta:hover::after { transform: translateX(110%); transition: transform 0.7s ease-out; }
+
+  /* Luz que sigue al cursor (Motion.tsx escribe --mx / --my) */
+  .spot { position: relative; }
+  .spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 0%), var(--spot, rgb(21 154 162 / 0.13)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .spot-light { --spot: rgb(255 255 255 / 0.14); }
+  @media (hover: hover) {
+    .spot:hover::before { opacity: 1; }
+  }
+
+  /* Pasos conectados: tramo de ruta en el espacio entre tarjetas */
+  @media (min-width: 768px) {
+    .linked > li { position: relative; }
+    .linked > li + li::after {
+      content: "";
+      position: absolute;
+      left: -1.5rem;
+      top: 2.6rem;
+      width: 1.5rem;
+      height: 2px;
+      background: linear-gradient(90deg, #ea1b7e, #159aa2);
+    }
+  }
+}
+
+/* Entrada de las cabeceras. El H1 nunca se oculta: solo se desplaza (no retrasa el LCP) */
+@keyframes rise {
+  from { opacity: var(--from, 0); transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise > *:nth-child(2) { animation-delay: 0.07s; }
+.rise > *:nth-child(3) { animation-delay: 0.14s; }
+.rise > *:nth-child(n + 4) { animation-delay: 0.21s; }
+.rise > h1 { --from: 1; }
+
+/* Luces de cabecera que respiran muy despacio */
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4%, 6%, 0) scale(1.12); }
+}
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+
+/* Avance de lectura en el borde del menú (navegadores con animación ligada al scroll) */
+.read-line { transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .read-line { animation: story-progress linear both; animation-timeline: scroll(root); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise > *, .drift { animation: none; }
+  .btn-magenta, .btn-magenta::after { transition: none !important; }
+  .btn-magenta:hover { transform: none; }
+  .btn-magenta:hover::after { transform: translateX(-110%); }
+}

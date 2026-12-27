@@ -1,6 +1,6 @@
 import { lineHref } from "@/lib/content/links";
 import Link from "next/link";
-import { formatPrice } from "@/lib/content/format";
+import { formatPrice, IVA_LABEL } from "@/lib/content/format";
 import type { Exclusion } from "@/lib/content/types";
 
 // "No incluye", y al lado cómo conseguirlo: complemento del mismo paquete, otro paquete o una línea.
@@ -32,7 +32,7 @@ function Solution({ solution }: { solution: NonNullable<Exclusion["solution"]> }
   if (solution.type === "addon") {
     return (
       <span className={`${chip} bg-teal/[0.12] text-teal`}>
-        Agrégalo como complemento: {solution.name} · +{formatPrice(solution.price).main}
+        Agrégalo como complemento: {solution.name} · +{formatPrice(solution.price).main}{IVA_LABEL}
       </span>
     );
   }
@@ -45,14 +45,14 @@ function Solution({ solution }: { solution: NonNullable<Exclusion["solution"]> }
       >
         Incluido en {solution.name} · {p.prefix ? `${p.prefix.toLowerCase()} ` : ""}
         {p.main}
-        {p.suffix ? ` ${p.suffix}` : ""} →
+        {p.suffix ? ` ${p.suffix}` : ""}{solution.price.amount !== null && IVA_LABEL} →
       </Link>
     );
   }
   return (
     <Link href={lineHref(solution.lineSlug)} className={`${chip} bg-magenta/[0.12] text-magenta hover:bg-magenta hover:text-cream`}>
       Contrátalo en {solution.name}
-      {solution.fromPrice !== null && ` · desde $${solution.fromPrice}`} →
+      {solution.fromPrice !== null && ` · desde $${solution.fromPrice}${IVA_LABEL}`} →
     </Link>
   );
 }

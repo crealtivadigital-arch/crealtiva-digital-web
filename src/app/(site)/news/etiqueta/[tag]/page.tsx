@@ -42,12 +42,13 @@ export default async function EtiquetaPage({ params }: Props) {
   return (
     <main>
       <PageHeader
+        tone="magenta"
         eyebrow="Etiqueta"
         title={`#${name}`}
         intro={`${posts.length} ${posts.length === 1 ? "artículo" : "artículos"} sobre ${name}.`}
         crumbs={[{ label: "Inicio", href: "/" }, { label: "News", href: "/news" }, { label: name }]}
       />
-      <section className="bg-cream py-16 md:py-20">
+      <section className="surf-cream py-16 md:py-20">
         <div className="mx-auto max-w-6xl columns-1 gap-6 px-6 md:columns-2 lg:columns-3">
           {posts.map((p) => (
             <PostCard key={p.slug} post={p} />

@@ -21,9 +21,9 @@ const layout: Record<string, { span: string; banner?: boolean; tone: Tone }> = {
 const ORDER = Object.keys(layout);
 
 const tones: Record<Tone, { card: string; tagline: string; summary: string }> = {
-  navy: { card: "bg-navy", tagline: "text-teal", summary: "text-cream/65" },
-  teal: { card: "bg-teal-dark", tagline: "text-cream/75", summary: "text-cream/80" },
-  magenta: { card: "bg-magenta", tagline: "text-cream/80", summary: "text-cream/85" },
+  navy: { card: "panel-navy", tagline: "text-teal", summary: "text-cream/65" },
+  teal: { card: "panel-teal", tagline: "text-cream/75", summary: "text-cream/80" },
+  magenta: { card: "panel-magenta", tagline: "text-cream/80", summary: "text-cream/85" },
 };
 
 export default function KeyServices({ lines }: { lines: ServiceLine[] }) {
@@ -32,7 +32,7 @@ export default function KeyServices({ lines }: { lines: ServiceLine[] }) {
     .sort((a, b) => rank(a.slug) - rank(b.slug));
 
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="surf-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle
           eyebrow="Servicios clave"
@@ -58,7 +58,7 @@ export default function KeyServices({ lines }: { lines: ServiceLine[] }) {
               <Link
                 key={l.slug}
                 href={lineHref(l.slug)}
-                className={`group flex overflow-hidden rounded-block ${tone.card} ${cfg.span} ${layoutClass(compact, side, !!cfg.banner)}`}
+                className={`spot spot-light edge group flex overflow-hidden transition duration-300 hover:-translate-y-1 rounded-block ${tone.card} ${cfg.span} ${layoutClass(compact, side, !!cfg.banner)}`}
               >
                 {l.cover && (
                   <div className={imageClass(compact, side, !!cfg.banner)}>

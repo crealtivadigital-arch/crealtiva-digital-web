@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Motion from "@/components/site/Motion";
 import Medicion from "@/components/site/Medicion";
 import { GA4_ID } from "@/lib/constants";
 
@@ -7,6 +8,7 @@ import { GA4_ID } from "@/lib/constants";
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <Motion />
       <Navbar />
       {children}
       <Footer />

@@ -50,7 +50,7 @@ const values = ["Pasión", "Empatía", "Eficiencia", "Innovación", "Confianza"]
 
 export default function AboutSection() {
   return (
-    <section className="bg-cream py-20 md:py-28">
+    <section className="surf-cream py-20 md:py-28">
       {/* Especialidades: una sola fila de accesos a cada departamento */}
       <div className="mx-auto mb-16 max-w-6xl px-6 md:mb-20">
         <h3 className="text-center text-sm font-semibold uppercase tracking-widest text-navy/50">
@@ -61,11 +61,11 @@ export default function AboutSection() {
             <li key={t.role} className="w-[calc((100%-1rem)/3)] sm:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3rem)/5)]">
               <Link
                 href={t.href}
-                className="group flex h-full flex-col items-center gap-2 rounded-card bg-white px-1.5 py-3 text-center sm:gap-3 sm:px-3 sm:py-5 ring-1 ring-navy/5 transition hover:-translate-y-0.5 hover:shadow-lg hover:ring-teal/40"
+                className="group flex h-full flex-col items-center gap-2 rounded-card bg-white px-1.5 py-3 text-center sm:gap-3 sm:px-3 sm:py-5 ring-1 ring-navy/5 transition spot shadow-depth duration-300 hover:-translate-y-1 hover:shadow-lift hover:ring-teal/40"
               >
                 <span
                   className={`flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center rounded-full text-cream ${
-                    i % 2 === 0 ? "bg-teal" : "bg-magenta"
+                    i % 2 === 0 ? "grad-teal" : "grad-magenta"
                   }`}
                 >
                   <svg

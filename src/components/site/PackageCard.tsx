@@ -1,4 +1,5 @@
 import Link from "next/link";
+import IvaNote from "@/components/site/IvaNote";
 import { formatPrice } from "@/lib/content/format";
 import type { Package } from "@/lib/content/types";
 
@@ -13,7 +14,7 @@ export default function PackageCard({ pkg, lineName }: PackageCardProps) {
 
   return (
     <article
-      className={`group relative flex h-full flex-col rounded-card bg-white p-6 transition-shadow hover:shadow-xl hover:shadow-navy/5 ${
+      className={`spot group relative flex h-full flex-col rounded-card bg-white p-6 shadow-depth transition duration-300 hover:-translate-y-1 hover:shadow-lift ${
         pkg.featured ? "ring-2 ring-magenta" : "ring-1 ring-navy/5"
       }`}
     >
@@ -45,8 +46,9 @@ export default function PackageCard({ pkg, lineName }: PackageCardProps) {
           {price.prefix && <span className="block text-[11px] font-semibold uppercase tracking-wide text-navy/40">{price.prefix}</span>}
           <span className="text-2xl font-bold text-navy">{price.main}</span>
           {price.suffix && <span className="ml-1 text-sm text-navy/50">{price.suffix}</span>}
+          <IvaNote price={pkg.price} className="mt-1 text-navy/60" />
         </div>
-        <span className="text-sm font-semibold text-magenta transition-transform group-hover:translate-x-1" aria-hidden>
+        <span className="shrink-0 whitespace-nowrap text-sm font-semibold text-magenta transition-transform group-hover:translate-x-1" aria-hidden>
           Ver detalle →
         </span>
       </div>

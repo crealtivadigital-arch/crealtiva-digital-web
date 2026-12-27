@@ -133,7 +133,7 @@ export default function PortfolioExplorer({ categories, lineNames }: PortfolioEx
         </div>
       </nav>
 
-      <section className="bg-cream py-12 md:py-16">
+      <section className="surf-cream py-12 md:py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="mb-8 font-display text-3xl text-navy md:text-5xl">{cat.name}</h2>
           <div key={cat.slug} className="columns-2 gap-3 sm:gap-5 md:columns-3">
@@ -178,7 +178,7 @@ export default function PortfolioExplorer({ categories, lineNames }: PortfolioEx
         </div>
       </section>
 
-      <section className="bg-navy py-16 md:py-20">
+      <section className="surf-navy py-16 md:py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <h2 className="font-display text-3xl leading-tight text-cream md:text-4xl">{cat.cta.title}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg font-light leading-relaxed text-cream/70">{cat.cta.text}</p>
@@ -187,7 +187,7 @@ export default function PortfolioExplorer({ categories, lineNames }: PortfolioEx
               href={wa(cat.cta.wa)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-magenta px-6 py-3 font-grotesk font-semibold text-cream transition-colors hover:bg-magenta-light"
+              className="inline-flex items-center gap-2 rounded-full btn-magenta px-6 py-3 font-grotesk font-semibold text-cream"
             >
               <WhatsAppIcon /> Conversemos por WhatsApp
             </a>

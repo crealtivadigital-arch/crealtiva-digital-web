@@ -10,7 +10,7 @@ interface ProjectCardProps {
 // Tarjeta de portafolio para grillas tipo mampostería: la foto conserva su proporción original.
 export default function ProjectCard({ project, lineNames }: ProjectCardProps) {
   return (
-    <article className="group relative mb-3 break-inside-avoid overflow-hidden rounded-card bg-navy sm:mb-6">
+    <article className="group relative mb-3 break-inside-avoid overflow-hidden panel-navy spot spot-light rounded-card shadow-depth transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:mb-6">
       <NaturalImage
         img={project.cover}
         sizes="(min-width: 1024px) 360px, 50vw"

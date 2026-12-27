@@ -1,4 +1,18 @@
+import { IVA_ACTIVO, IVA_TASA } from "@/lib/constants";
 import type { Price, Stage } from "./types";
+
+// Etiqueta corta para precios en línea (chips, selectores, listas)
+export const IVA_LABEL = IVA_ACTIVO ? " + IVA" : "";
+
+// Precio con IVA incluido, o null si no aplica (IVA apagado o precio a cotizar)
+export function finalPrice(price: Price): string | null {
+  if (!IVA_ACTIVO || price.amount === null) return null;
+  const total = Math.round(price.amount * (1 + IVA_TASA) * 100) / 100;
+  const decimals = Number.isInteger(total) ? 0 : 2;
+  const main = `$${total.toLocaleString("es-EC", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+  const { prefix, suffix } = formatPrice(price);
+  return [prefix?.toLowerCase(), main, suffix].filter(Boolean).join(" ");
+}
 
 export function formatPrice(price: Price): { main: string; prefix?: string; suffix?: string } {
   if (price.amount === null) return { main: "A cotizar" };

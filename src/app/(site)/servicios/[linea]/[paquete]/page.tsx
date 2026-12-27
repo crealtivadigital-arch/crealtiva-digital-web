@@ -4,15 +4,16 @@ import { notFound } from "next/navigation";
 import PageHeader from "@/components/site/PageHeader";
 import PackageCard from "@/components/site/PackageCard";
 import ProjectCard from "@/components/site/ProjectCard";
+import IvaNote from "@/components/site/IvaNote";
 import SectionTitle from "@/components/site/SectionTitle";
 import AddonCard from "@/components/site/AddonCard";
 import NaturalImage from "@/components/site/NaturalImage";
 import ExclusionList from "@/components/site/ExclusionList";
 import KeySlider from "@/components/marketing/KeySlider";
 import { keySlides, pitches } from "@/content/marketing";
-import { STAGES } from "@/lib/content/format";
+import { IVA_LABEL, STAGES } from "@/lib/content/format";
 import { formatPrice, getPackage, getPackages, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
-import { wa } from "@/lib/constants";
+import { IVA_ACTIVO, wa } from "@/lib/constants";
 
 type Props = { params: Promise<{ linea: string; paquete: string }> };
 
@@ -65,7 +66,16 @@ export default async function PaquetePage({ params }: Props) {
     areaServed: "Ecuador",
     provider: { "@type": "Organization", name: "Crealtiva Digital", url: "https://crealtivadigital.com" },
     ...(pkg.price.amount !== null && {
-      offers: { "@type": "Offer", price: pkg.price.amount, priceCurrency: pkg.price.currency },
+      offers: { "@type": "Offer", price: pkg.price.amount, priceCurrency: pkg.price.currency,
+        ...(IVA_ACTIVO && {
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            price: pkg.price.amount,
+            priceCurrency: pkg.price.currency,
+            valueAddedTaxIncluded: false,
+          },
+        }),
+      },
     }),
   };
 
@@ -85,7 +95,7 @@ export default async function PaquetePage({ params }: Props) {
         ]}
       />
 
-      <section className="bg-cream py-16 md:py-20">
+      <section className="surf-cream py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_360px]">
           {/* Detalle (min-w-0: el slider no debe ensanchar la columna en celular) */}
           <div className="min-w-0 space-y-8">
@@ -130,7 +140,7 @@ export default async function PaquetePage({ params }: Props) {
             </div>
 
             {pkg.includes.length > 0 && (
-              <div className="rounded-block bg-white p-6 ring-1 ring-navy/5 md:p-8">
+              <div className="rounded-block bg-white p-6 shadow-depth ring-1 ring-navy/5 md:p-8">
                 <h2 className="font-display text-2xl text-navy">Qué entrega</h2>
                 <div className={`mt-6 grid items-center gap-6 ${extraImg ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
                   <ul className="grid gap-3">
@@ -165,7 +175,7 @@ export default async function PaquetePage({ params }: Props) {
             )}
 
             {pkg.excludes.length > 0 && (
-              <div className="rounded-card bg-white p-6 ring-1 ring-navy/5">
+              <div className="rounded-card bg-white p-6 shadow-depth ring-1 ring-navy/5">
                 <h3 className="font-bold text-navy">No incluye</h3>
                 <div className="mt-4">
                   <ExclusionList items={pkg.excludes} />
@@ -177,11 +187,12 @@ export default async function PaquetePage({ params }: Props) {
 
           {/* Precio y CTA */}
           <aside className="min-w-0 space-y-6 lg:self-start">
-            <div className="rounded-block bg-navy p-8 text-cream">
+            <div className="panel-navy edge rounded-block p-8 text-cream">
               {price.prefix && <span className="block text-xs font-semibold uppercase tracking-wide text-cream/50">{price.prefix}</span>}
               <span className="font-display text-5xl">{price.main}</span>
               {price.suffix && <span className="ml-1 text-cream/60">{price.suffix}</span>}
-              {pkg.price.note && <p className="mt-2 text-sm text-cream/50">{pkg.price.note}</p>}
+              <IvaNote price={pkg.price} className="mt-2 text-sm text-cream/75" />
+              {pkg.price.note && <p className="mt-2 text-sm text-cream/50">{pkg.price.note}{pkg.price.note.includes("$") && IVA_LABEL}</p>}
 
               {pkg.details.length > 0 && (
                 <dl className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm">
@@ -198,7 +209,7 @@ export default async function PaquetePage({ params }: Props) {
                 href={quote}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 flex justify-center rounded-full bg-magenta px-6 py-3.5 font-semibold transition-colors hover:bg-magenta-light"
+                className="mt-8 flex justify-center rounded-full btn-magenta px-6 py-3.5 font-semibold"
               >
                 Cotizar este paquete
               </a>
@@ -253,7 +264,7 @@ export default async function PaquetePage({ params }: Props) {
       </section>
 
       {projects.length > 0 && (
-        <section className="bg-navy py-20">
+        <section className="surf-navy py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle dark eyebrow="Portafolio" title="Trabajos relacionados" />
             <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
@@ -266,7 +277,7 @@ export default async function PaquetePage({ params }: Props) {
       )}
 
       {others.length > 0 && (
-        <section className="bg-cream py-20">
+        <section className="surf-cream py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle
               eyebrow={line.name}

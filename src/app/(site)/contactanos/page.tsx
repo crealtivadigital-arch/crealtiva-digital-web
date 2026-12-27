@@ -6,7 +6,7 @@ import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import FAQ from "@/components/FAQ";
 import ModelCasting from "@/components/site/ModelCasting";
 import { getServiceLines } from "@/lib/content";
-import { EMAIL, WA_DIAGNOSTICO, wa } from "@/lib/constants";
+import { EMAIL, IVA_ACTIVO, WA_DIAGNOSTICO, wa } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Contáctanos — Agencia de Marketing Digital en Quito, Ecuador",
@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "¿Los precios de la web son finales?",
-    a: "Son referenciales y están en dólares. El precio final, el alcance y los plazos se confirman en la cotización que te enviamos para tu caso.",
+    a: `Son referenciales y están en dólares.${IVA_ACTIVO ? " Junto a cada uno verás el valor final con IVA." : ""} El precio definitivo, el alcance y los plazos se confirman en la cotización que te enviamos para tu caso.`,
   },
   {
     q: "¿La inversión en pauta está incluida?",
@@ -50,18 +50,19 @@ export default async function Contactanos() {
       <PageHeader
         eyebrow="Contáctanos"
         title="Hablemos de tu negocio"
+        tone="green"
         intro="No necesitas saber exactamente qué necesitas. Cuéntanos en qué estás y te proponemos el camino."
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Contáctanos" }]}
       />
 
       {/* Canales */}
-      <section className="bg-cream py-16 md:py-20">
+      <section className="surf-cream py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-5 px-6 lg:grid-cols-[1.4fr_1fr]">
           <a
             href={WA_DIAGNOSTICO}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col justify-between gap-10 overflow-hidden rounded-block bg-teal p-8 text-cream transition-colors hover:bg-teal-dark md:p-10"
+            className="group relative flex flex-col justify-between gap-10 overflow-hidden panel-teal edge spot spot-light rounded-block p-8 text-cream md:p-10"
           >
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
               <WhatsAppIcon size={28} />
@@ -81,7 +82,7 @@ export default async function Contactanos() {
           <div className="grid gap-5">
             <a
               href={`mailto:${EMAIL}`}
-              className="group flex flex-col gap-3 rounded-block bg-white p-8 ring-1 ring-navy/5 transition-shadow hover:shadow-md"
+              className="group flex flex-col gap-3 rounded-block bg-white p-8 shadow-depth ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift"
             >
               <p className="text-xs font-semibold uppercase tracking-widest text-magenta">Email</p>
               <h2 className="font-display text-2xl text-navy">Propuestas y proyectos</h2>
@@ -93,7 +94,7 @@ export default async function Contactanos() {
               </span>
             </a>
 
-            <div className="flex flex-col gap-3 rounded-block bg-navy p-8">
+            <div className="flex flex-col gap-3 panel-navy edge rounded-block p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-teal">Ubicación</p>
               <h2 className="font-display text-2xl text-cream">Quito, Ecuador</h2>
               <p className="text-sm leading-relaxed text-cream/60">
@@ -105,7 +106,7 @@ export default async function Contactanos() {
       </section>
 
       {/* Servicio de interés → WhatsApp con mensaje prellenado */}
-      <section className="bg-white py-20 md:py-24">
+      <section className="surf-white py-20 md:py-24">
         <div className="mx-auto max-w-6xl px-6">
           <SectionTitle
             eyebrow="¿Ya sabes qué buscas?"
@@ -118,7 +119,7 @@ export default async function Contactanos() {
                   href={wa(`Hola, quiero información sobre ${l.name} con Crealtiva Digital.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full flex-col gap-2 rounded-card bg-cream p-5 ring-1 ring-navy/5 transition-all hover:bg-white hover:ring-teal/40"
+                  className="group flex h-full flex-col gap-2 spot rounded-card bg-white p-5 shadow-depth ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift hover:ring-teal/40"
                 >
                   <span className="font-bold text-navy">{l.name}</span>
                   <span className="text-sm text-navy/55">{l.tagline}</span>

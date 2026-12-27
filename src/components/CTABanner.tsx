@@ -1,3 +1,4 @@
+import Contours from "@/components/site/Contours";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { WA_DIAGNOSTICO, EMAIL } from "@/lib/constants";
 
@@ -19,10 +20,10 @@ export default function CTABanner({
     : WA_DIAGNOSTICO;
 
   return (
-    <section className="bg-navy py-20">
+    <section className="surf-navy py-20">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="bg-green rounded-block px-8 md:px-14 py-14 text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-white/5 translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="panel-green edge rounded-block px-8 md:px-14 py-14 text-center relative overflow-hidden">
+          <Contours className="inset-0 h-full w-full text-white" />
           <div className="relative">
             <span className="inline-block bg-white/15 text-cream text-xs font-grotesk font-semibold px-4 py-1.5 rounded-full mb-5 tracking-wide">
               Sin costo · Sin compromiso · 45 minutos
@@ -38,7 +39,7 @@ export default function CTABanner({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-navy font-grotesk font-bold text-sm px-7 py-3.5 rounded-full hover:bg-cream transition-colors"
+                className="inline-flex items-center gap-2 bg-white text-navy font-grotesk font-bold text-sm px-7 py-3.5 rounded-full shadow-[0_16px_30px_-16px_rgba(0,0,0,0.6)] transition duration-300 hover:-translate-y-0.5 hover:bg-cream"
               >
                 <WhatsAppIcon />
                 {ctaText}

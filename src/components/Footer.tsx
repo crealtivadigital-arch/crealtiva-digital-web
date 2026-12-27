@@ -24,7 +24,8 @@ export default async function Footer() {
   const lines = await getServiceLines();
 
   return (
-    <footer className="border-t border-white/5 bg-navy pb-8 pt-16">
+    <footer className="surf-navy relative pb-8 pt-16">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal/50 to-transparent" />
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>

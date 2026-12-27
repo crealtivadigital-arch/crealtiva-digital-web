@@ -12,7 +12,7 @@ const comparison = [
 
 export default function Differentiators() {
   return (
-    <section className="bg-white py-20 md:py-28">
+    <section className="surf-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionTitle
           eyebrow="Por qué Crealtiva"
@@ -20,7 +20,7 @@ export default function Differentiators() {
           intro="Nos comprometemos con tus objetivos de negocio a mediano y largo plazo, no solo con el mes actual."
         />
 
-        <div className="overflow-hidden rounded-block ring-1 ring-navy/10">
+        <div className="overflow-hidden rounded-block bg-white shadow-depth ring-1 ring-navy/10">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Comparación entre una agencia tradicional y Crealtiva Digital</caption>
             <thead>
@@ -28,7 +28,7 @@ export default function Differentiators() {
                 <th scope="col" className="w-1/2 bg-navy/[0.04] px-6 py-4 font-semibold text-navy/50">
                   Lo habitual en el mercado
                 </th>
-                <th scope="col" className="w-1/2 bg-teal px-6 py-4 font-semibold text-cream">
+                <th scope="col" className="panel-teal w-1/2 px-6 py-4 font-semibold text-cream">
                   Con Crealtiva Digital
                 </th>
               </tr>

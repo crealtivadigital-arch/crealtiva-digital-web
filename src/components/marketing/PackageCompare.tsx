@@ -29,7 +29,7 @@ export default function PackageCompare({ pkgs }: { pkgs: ComparePackage[] }) {
   ];
 
   return (
-    <section id="comparar" className="scroll-mt-20 bg-white py-20 md:py-24">
+    <section id="comparar" className="scroll-mt-20 surf-white py-20 md:py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-teal">Comparador</p>
@@ -89,7 +89,7 @@ export default function PackageCompare({ pkgs }: { pkgs: ComparePackage[] }) {
           <a href={`#${a}`} className="rounded-full bg-teal px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-teal-dark">
             Ver {pa.name.replace("Crealtiva ", "")}
           </a>
-          <a href={`#${b}`} className="rounded-full bg-magenta px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-magenta-light">
+          <a href={`#${b}`} className="rounded-full btn-magenta px-6 py-3 text-sm font-semibold text-cream">
             Ver {pb.name.replace("Crealtiva ", "")}
           </a>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectCard from "@/components/site/ProjectCard";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
+import IvaNote from "@/components/site/IvaNote";
 import { formatPrice, getPackages, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
 import { SOCIAL_VIDEO_LINE } from "@/lib/content/links";
 import { wa } from "@/lib/constants";
@@ -142,6 +143,7 @@ export default async function MovieMakerPage() {
                               {price.main}
                               {price.suffix && <span className="ml-1 text-sm text-cream/50">{price.suffix}</span>}
                             </span>
+                            <IvaNote price={p.price} className="mt-1 text-cream/60" />
                             <span className="mt-4 text-sm font-semibold text-teal">Ver qué incluye</span>
                           </Link>
                         </li>

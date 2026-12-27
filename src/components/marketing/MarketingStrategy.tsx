@@ -72,7 +72,7 @@ const pillars: { title: string; detail: string; more: string[]; icon: React.Reac
 
 export default function MarketingStrategy() {
   return (
-    <section className="relative z-10 overflow-x-clip bg-white py-20 md:py-24">
+    <section className="relative z-10 overflow-x-clip surf-white py-20 md:py-24">
       <div aria-hidden className="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-magenta/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="max-w-3xl">

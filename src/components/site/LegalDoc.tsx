@@ -35,7 +35,7 @@ export default function LegalDoc({ title, intro, sections, updated }: LegalDocPr
         <p className="text-sm text-cream/40">Última actualización: {updated ?? LEGAL.actualizado}</p>
       </PageHeader>
 
-      <section className="bg-cream py-16 md:py-20">
+      <section className="surf-cream py-16 md:py-20">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[240px_1fr]">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-teal">Contenido</p>

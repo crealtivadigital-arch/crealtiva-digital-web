@@ -20,13 +20,14 @@ export default async function NewsPage() {
   return (
     <main>
       <PageHeader
+        tone="magenta"
         eyebrow="News"
         title="Ideas claras para hacer crecer tu marca"
         intro="Estrategia, producción, pauta, web y automatización explicadas sin humo, desde lo que hacemos todos los días con nuestros clientes."
         crumbs={[{ label: "Inicio", href: "/" }, { label: "News" }]}
       />
 
-      <section className="bg-cream py-16 md:py-20">
+      <section className="surf-cream py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6">
           {!lead ? (
             <p className="text-navy/50">Pronto publicaremos nuestros primeros artículos.</p>

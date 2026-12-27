@@ -1,6 +1,7 @@
 import { lineHref } from "@/lib/content/links";
 import NaturalImage from "@/components/site/NaturalImage";
 import Link from "next/link";
+import IvaNote from "@/components/site/IvaNote";
 import { formatPrice } from "@/lib/content/format";
 import type { Package, ServiceLine } from "@/lib/content/types";
 
@@ -78,7 +79,7 @@ export default function ServiceLineSection({ line, packages, index }: ServiceLin
   const href = lineHref(line.slug);
 
   return (
-    <section id={line.slug} className={`scroll-mt-32 overflow-hidden py-20 md:py-24 ${reversed ? "bg-white" : "bg-cream"}`}>
+    <section id={line.slug} className={`scroll-mt-32 overflow-hidden py-20 md:py-24 ${reversed ? "surf-white" : "surf-cream"}`}>
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
         {line.cover && (
           <Link
@@ -133,10 +134,11 @@ export default function ServiceLineSection({ line, packages, index }: ServiceLin
                         {p.name}
                         {p.featured && <span className="ml-2 rounded-full bg-magenta/[0.12] px-2 py-0.5 text-[11px] text-magenta">Más elegido</span>}
                       </span>
-                      <span className="shrink-0 text-sm text-navy/60">
+                      <span className="shrink-0 text-right text-sm text-navy/60">
                         {price.prefix && `${price.prefix} `}
                         <strong className="text-navy">{price.main}</strong>
                         {price.suffix && ` ${price.suffix}`}
+                        <IvaNote price={p.price} className="text-navy/60" />
                       </span>
                     </Link>
                   </li>
@@ -147,7 +149,7 @@ export default function ServiceLineSection({ line, packages, index }: ServiceLin
 
           <Link
             href={href}
-            className="mt-8 inline-flex rounded-full bg-magenta px-7 py-3.5 text-sm font-semibold text-cream shadow-[0_12px_24px_-10px_rgba(234,27,126,0.6)] transition-colors hover:bg-magenta-light"
+            className="mt-8 inline-flex rounded-full btn-magenta px-7 py-3.5 text-sm font-semibold text-cream"
           >
             Ver todos los paquetes de {line.name} →
           </Link>

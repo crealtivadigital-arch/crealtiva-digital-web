@@ -1,7 +1,8 @@
 import Link from "next/link";
 import AddonCard from "@/components/site/AddonCard";
+import IvaNote from "@/components/site/IvaNote";
 import ExclusionList from "@/components/site/ExclusionList";
-import { STAGES, formatPrice } from "@/lib/content/format";
+import { IVA_LABEL, STAGES, formatPrice } from "@/lib/content/format";
 import { wa } from "@/lib/constants";
 import type { Package } from "@/lib/content/types";
 
@@ -21,7 +22,7 @@ export default function ProductSheet({ pkg, lineName }: ProductSheetProps) {
   return (
     <article
       id={pkg.slug}
-      className={`scroll-mt-36 overflow-hidden rounded-block bg-white ${pkg.featured ? "ring-2 ring-magenta" : "ring-1 ring-navy/5"}`}
+      className={`scroll-mt-36 overflow-hidden rounded-block bg-white shadow-depth ${pkg.featured ? "ring-2 ring-magenta" : "ring-1 ring-navy/5"}`}
     >
       <div className="grid lg:grid-cols-[1fr_300px]">
         {/* Contenido */}
@@ -91,13 +92,14 @@ export default function ProductSheet({ pkg, lineName }: ProductSheetProps) {
         </div>
 
         {/* Precio y acciones */}
-        <aside className="flex flex-col bg-navy p-6 text-cream md:p-8">
+        <aside className="panel-navy flex flex-col p-6 text-cream md:p-8">
           {price.prefix && <span className="text-xs font-semibold uppercase tracking-wide text-cream/50">{price.prefix}</span>}
           <p>
             <span className="font-display text-4xl">{price.main}</span>
             {price.suffix && <span className="ml-1 text-cream/60">{price.suffix}</span>}
           </p>
-          {pkg.price.note && <p className="mt-1 text-xs text-cream/50">{pkg.price.note}</p>}
+          <IvaNote price={pkg.price} className="mt-1.5 text-cream/75" />
+          {pkg.price.note && <p className="mt-1 text-xs text-cream/50">{pkg.price.note}{pkg.price.note.includes("$") && IVA_LABEL}</p>}
 
           {pkg.details.length > 0 && (
             <dl className="mt-6 space-y-3 border-t border-cream/10 pt-5 text-sm">
@@ -115,7 +117,7 @@ export default function ProductSheet({ pkg, lineName }: ProductSheetProps) {
               href={quote}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex justify-center rounded-full bg-magenta px-5 py-3 text-sm font-semibold transition-colors hover:bg-magenta-light"
+              className="flex justify-center rounded-full btn-magenta px-5 py-3 text-sm font-semibold"
             >
               Cotizar este paquete
             </a>

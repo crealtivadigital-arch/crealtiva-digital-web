@@ -17,6 +17,7 @@ export default async function PortafolioPage() {
   return (
     <main>
       <PageHeader
+        tone="green"
         eyebrow="Portafolio"
         title="Lo que hacemos se ve"
         intro="Elige tu sector y mira el trabajo."

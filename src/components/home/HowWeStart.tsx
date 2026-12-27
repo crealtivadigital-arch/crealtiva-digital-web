@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function HowWeStart() {
   return (
-    <section className="relative overflow-hidden bg-navy py-20 md:py-28">
+    <section className="relative overflow-hidden surf-navy py-20 md:py-28">
       {/* Luces de marca de fondo */}
       <div aria-hidden className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-magenta/15 blur-3xl" />
@@ -21,7 +21,7 @@ export default function HowWeStart() {
         <DigitalCityStory />
 
         {/* Propuesta de valor */}
-        <div className="mt-10 grid items-center gap-8 rounded-[2.5rem] bg-gradient-to-br from-teal-dark to-teal p-8 md:mt-14 md:p-12 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-10 grid items-center gap-8 panel-teal edge rounded-[2.5rem] p-8 md:mt-14 md:p-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h3 className="font-display text-2xl leading-tight text-cream md:text-4xl">
               No te quedes con la idea de que el marketing son solo redes
@@ -36,7 +36,7 @@ export default function HowWeStart() {
               href={WA_ASESORIA}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex justify-center rounded-full bg-magenta px-8 py-4 font-semibold text-cream shadow-lg transition-colors hover:bg-magenta-light"
+              className="inline-flex justify-center rounded-full btn-magenta px-8 py-4 font-semibold text-cream shadow-lg"
             >
               Solicita tu asesoría
             </a>

@@ -22,7 +22,7 @@ export default function PostCard({ post, featured = false, compact = false }: Po
 
   if (compact) {
     return (
-      <article className="group relative flex items-center gap-4 rounded-card bg-white/70 p-3 ring-1 ring-navy/5 transition hover:bg-white hover:shadow-md">
+      <article className="group relative flex items-center gap-4 spot rounded-card bg-white/80 p-3 shadow-depth ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lift">
         <div className="w-24 shrink-0">
           <NaturalImage img={post.cover} sizes="96px" maxHeight={96} className="mx-auto rounded-lg" />
         </div>
@@ -43,7 +43,7 @@ export default function PostCard({ post, featured = false, compact = false }: Po
 
   if (featured) {
     return (
-      <article className="group relative grid items-center gap-8 overflow-hidden rounded-block bg-white p-5 ring-1 ring-navy/5 md:grid-cols-[1.2fr_1fr] md:p-6">
+      <article className="group relative grid items-center gap-8 overflow-hidden spot rounded-block bg-white p-5 shadow-depth ring-1 ring-navy/5 md:grid-cols-[1.2fr_1fr] md:p-6">
         <NaturalImage img={post.cover} sizes="(min-width: 768px) 600px, 100vw" priority maxHeight={480} className="mx-auto rounded-card" />
         <div className="md:pr-4">
           {meta}
@@ -62,7 +62,7 @@ export default function PostCard({ post, featured = false, compact = false }: Po
   }
 
   return (
-    <article className="group relative mb-6 break-inside-avoid overflow-hidden rounded-card bg-white ring-1 ring-navy/5">
+    <article className="group relative mb-6 break-inside-avoid overflow-hidden spot rounded-card bg-white shadow-depth ring-1 ring-navy/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <NaturalImage img={post.cover} sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw" className="mx-auto" />
       <div className="p-5">
         {meta}

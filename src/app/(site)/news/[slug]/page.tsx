@@ -54,6 +54,7 @@ export default async function ArticuloPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <PageHeader
+        tone="magenta"
         eyebrow={post.category}
         title={post.title}
         intro={post.excerpt}
@@ -120,7 +121,7 @@ export default async function ArticuloPage({ params }: Props) {
               <p className="mt-2 text-cream/60">{line.summary}</p>
               <Link
                 href={lineHref(line.slug)}
-                className="mt-6 inline-flex rounded-full bg-magenta px-6 py-3 text-sm font-semibold transition-colors hover:bg-magenta-light"
+                className="mt-6 inline-flex rounded-full btn-magenta px-6 py-3 text-sm font-semibold"
               >
                 Ver paquetes de {line.name.toLowerCase()} →
               </Link>
@@ -130,7 +131,7 @@ export default async function ArticuloPage({ params }: Props) {
       </article>
 
       {more.length > 0 && (
-        <section className="bg-white py-20">
+        <section className="surf-white py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle eyebrow="News" title="Sigue leyendo" />
             <div className="columns-1 gap-6 md:columns-2 lg:columns-3">

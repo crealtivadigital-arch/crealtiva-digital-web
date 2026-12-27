@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalDoc, { Responsable, type LegalSection } from "@/components/site/LegalDoc";
-import { LEGAL } from "@/lib/constants";
+import { IVA_ACTIVO, LEGAL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Términos y condiciones",
@@ -61,10 +61,17 @@ const sections: LegalSection[] = [
           Lo que incluye y no incluye cada paquete se detalla en su ficha. Solo se considera incluido lo que la ficha o
           la propuesta indica; cualquier entregable adicional se cotiza por separado.
         </li>
-        <li>
-          Actualmente facturamos bajo el Régimen RIMPE, por lo que los precios publicados no incluyen IVA. Si nuestro
-          régimen tributario cambia, los valores se facturarán más el IVA vigente, avisándote antes.
-        </li>
+        {IVA_ACTIVO ? (
+          <li>
+            Los precios publicados no incluyen IVA. Se factura el valor del servicio más el IVA vigente (15 %), y junto a
+            cada precio mostramos el valor final con IVA.
+          </li>
+        ) : (
+          <li>
+            Actualmente facturamos bajo el Régimen RIMPE, por lo que los precios publicados no incluyen IVA. Si nuestro
+            régimen tributario cambia, los valores se facturarán más el IVA vigente, avisándote antes.
+          </li>
+        )}
         <li>
           Podemos actualizar servicios y precios en cualquier momento. Los cambios no afectan las propuestas que ya
           hayas aceptado.

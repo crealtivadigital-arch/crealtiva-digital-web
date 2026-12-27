@@ -32,6 +32,11 @@ const config: Config = {
         grotesk: ["var(--font-montserrat)", "sans-serif"],
         sans: ["var(--font-montserrat)", "sans-serif"],
       },
+      // Sombras teñidas de navy, en dos capas: contacto + ambiente
+      boxShadow: {
+        depth: "0 1px 2px rgb(26 26 46 / 0.05), 0 16px 32px -18px rgb(26 26 46 / 0.22)",
+        lift: "0 2px 4px rgb(26 26 46 / 0.05), 0 30px 50px -22px rgb(13 120 128 / 0.42)",
+      },
       borderRadius: {
         input: "8px",
         card: "14px",

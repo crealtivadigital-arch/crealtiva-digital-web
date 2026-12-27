@@ -42,6 +42,7 @@ export default async function ProyectoPage({ params }: Props) {
   return (
     <main>
       <PageHeader
+        tone="green"
         eyebrow={project.client}
         title={project.title}
         intro={project.summary}
@@ -70,20 +71,20 @@ export default async function ProyectoPage({ params }: Props) {
         </div>
       </PageHeader>
 
-      <section className="bg-cream py-16">
+      <section className="surf-cream py-16">
         <div className="mx-auto max-w-6xl px-6">
           <NaturalImage img={project.cover} priority sizes="(min-width: 1152px) 1104px, 100vw" maxHeight={680} className="mx-auto rounded-block" />
 
           {(project.challenge || project.solution || usedPackage) && (
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {project.challenge && (
-                <div className="rounded-card bg-white p-6 ring-1 ring-navy/5">
+                <div className="rounded-card bg-white p-6 shadow-depth ring-1 ring-navy/5">
                   <h2 className="text-xs font-semibold uppercase tracking-widest text-magenta">El reto</h2>
                   <p className="mt-3 leading-relaxed text-navy/75">{project.challenge}</p>
                 </div>
               )}
               {project.solution && (
-                <div className="rounded-card bg-white p-6 ring-1 ring-navy/5">
+                <div className="rounded-card bg-white p-6 shadow-depth ring-1 ring-navy/5">
                   <h2 className="text-xs font-semibold uppercase tracking-widest text-teal">La solución</h2>
                   <p className="mt-3 leading-relaxed text-navy/75">{project.solution}</p>
                 </div>
@@ -117,7 +118,7 @@ export default async function ProyectoPage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="bg-navy py-20">
+        <section className="surf-navy py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle dark eyebrow="Portafolio" title="Proyectos relacionados" />
             <div className="columns-2 gap-3 sm:gap-6 lg:columns-3">

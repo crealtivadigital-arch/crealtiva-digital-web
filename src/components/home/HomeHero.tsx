@@ -1,4 +1,5 @@
 import NaturalImage from "@/components/site/NaturalImage";
+import HeroLights from "@/components/site/HeroLights";
 import Link from "next/link";
 import { WA_DIAGNOSTICO } from "@/lib/constants";
 
@@ -6,24 +7,16 @@ const proof = ["Equipo de 5 especialistas", "Sin contratos forzosos", "Tus cuent
 
 export default function HomeHero() {
   return (
-    <section className="relative overflow-hidden bg-navy pt-28 md:pt-32">
-      {/* Órbita punteada del isotipo, inclinada 22° */}
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute -left-40 top-24 h-[520px] w-[820px] rotate-[-22deg] text-teal/20"
-        viewBox="0 0 820 520"
-        fill="none"
-      >
-        <ellipse cx="410" cy="260" rx="400" ry="190" stroke="currentColor" strokeWidth="2" strokeDasharray="16 20" />
-      </svg>
+    <section className="relative overflow-hidden surf-navy pt-28 md:pt-32">
+      <HeroLights orbit="-left-52 top-16 w-[900px] lg:-right-40 lg:left-auto lg:top-28 lg:w-[980px]" />
 
       <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-6 lg:grid-cols-[1.05fr_1fr]">
-        <div className="pb-16 md:pb-24">
+        <div className="rise pb-16 md:pb-24">
           <span className="inline-block rounded-full bg-teal/15 px-4 py-1.5 text-xs font-semibold tracking-wide text-teal">
             Departamento de marketing externo · Quito, Ecuador
           </span>
           <h1 className="mt-6 font-display text-4xl leading-[1.05] text-cream md:text-6xl">
-            ¿Tu marca proyecta el éxito que tu empresa <span className="text-teal">ya alcanzó?</span>
+            ¿Tu marca proyecta el éxito que tu empresa <span className="text-grad">ya alcanzó?</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg font-light leading-relaxed text-cream/65">
             Integramos estrategia, producción, pauta y web en un solo equipo que opera como tu propio
@@ -35,7 +28,7 @@ export default function HomeHero() {
               href={WA_DIAGNOSTICO}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex rounded-full bg-magenta px-7 py-3.5 font-semibold text-cream transition-colors hover:bg-magenta-light"
+              className="inline-flex rounded-full btn-magenta px-7 py-3.5 font-semibold text-cream"
             >
               Agenda tu diagnóstico gratuito
             </a>
@@ -50,6 +43,7 @@ export default function HomeHero() {
 
         {/* Mismo padding inferior que la columna de texto: la base del recuadro queda alineada con la de los botones */}
         <div className="relative pb-16 md:pb-24">
+          <div aria-hidden className="absolute left-1/2 top-[38%] aspect-square w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(52_192_200/0.42),rgb(21_154_162/0.16)_48%,transparent_70%)]" />
           <NaturalImage
             img={{
               src: "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392799/equipo-crealtiva-digital.png",

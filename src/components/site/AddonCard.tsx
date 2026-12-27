@@ -1,5 +1,5 @@
 import { addonInfo, type AddonInfo } from "@/content/addons";
-import { formatPrice } from "@/lib/content/format";
+import { finalPrice, formatPrice, IVA_LABEL } from "@/lib/content/format";
 import type { Extra } from "@/lib/content/types";
 
 const icons: Record<AddonInfo["icon"] | "plus", React.ReactNode> = {
@@ -56,11 +56,14 @@ export default function AddonCard({ addon, index }: { addon: Extra; index: numbe
             <h5 className="text-sm font-bold leading-snug text-navy">{addon.name}</h5>
             {price && (
               <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold text-cream ${magenta ? "bg-magenta" : "bg-teal"}`}>
-                +{price.main}
+                +{price.main}{IVA_LABEL}
               </span>
             )}
           </div>
           <p className="mt-1 text-xs leading-relaxed text-navy/65">{info?.what ?? addon.detail}</p>
+          {addon.price && finalPrice(addon.price) && (
+            <p className="mt-1 text-xs text-navy/60">Precio final con IVA: {finalPrice(addon.price)}</p>
+          )}
           {info && (
             <>
               <ul className="max-h-0 space-y-1 overflow-hidden opacity-0 transition-all duration-300 group-hover:mt-2.5 group-hover:max-h-60 group-hover:opacity-100 group-focus:mt-2.5 group-focus:max-h-60 group-focus:opacity-100">

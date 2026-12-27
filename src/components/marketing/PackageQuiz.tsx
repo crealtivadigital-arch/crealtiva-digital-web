@@ -96,7 +96,7 @@ export default function PackageQuiz({ pkgs }: { pkgs: Record<string, QuizPackage
                     type="button"
                     onClick={() => setStep((s) => s + 1)}
                     disabled={!((answers[q.id] as string[] | undefined)?.length)}
-                    className="rounded-full bg-magenta px-6 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-magenta-light disabled:bg-navy/20"
+                    className="rounded-full btn-magenta px-6 py-2.5 text-sm font-semibold text-cream disabled:pointer-events-none disabled:opacity-35 disabled:grayscale"
                   >
                     Continuar →
                   </button>
@@ -166,7 +166,7 @@ function Result({ answers, pkgs, onRestart }: { answers: Answers; pkgs: Record<s
       <div className="mt-7 flex flex-wrap gap-3">
         <a
           href={`#${rec.slug}`}
-          className="rounded-full bg-magenta px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-magenta-light"
+          className="rounded-full btn-magenta px-6 py-3 text-sm font-semibold text-cream"
         >
           Ver el plan {pkg?.name.replace("Crealtiva ", "")}
         </a>

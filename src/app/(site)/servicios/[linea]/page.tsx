@@ -13,9 +13,11 @@ import PackageQuiz, { type QuizPackage } from "@/components/marketing/PackageQui
 import PackageCompare, { type ComparePackage } from "@/components/marketing/PackageCompare";
 import PackageFamilies from "@/components/marketing/PackageFamilies";
 import { familyOf } from "@/content/marketing";
+import IvaNote from "@/components/site/IvaNote";
+import HeroLights from "@/components/site/HeroLights";
 import FAQ from "@/components/FAQ";
 import { formatPrice, getPackages, getPosts, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
-import { STAGES, STAGE_ORDER } from "@/lib/content/format";
+import { IVA_LABEL, STAGES, STAGE_ORDER } from "@/lib/content/format";
 import { wa } from "@/lib/constants";
 
 type Props = { params: Promise<{ linea: string }> };
@@ -53,7 +55,7 @@ export default async function LineaPage({ params }: Props) {
   const isMarketing = line.slug === "marketing-digital";
   const priceLabel = (p: (typeof packages)[number]) => {
     const pr = formatPrice(p.price);
-    return [pr.prefix, pr.main, pr.suffix].filter(Boolean).join(" ");
+    return [pr.prefix, pr.main, pr.suffix].filter(Boolean).join(" ") + (p.price.amount !== null ? IVA_LABEL : "");
   };
   const quizPkgs: Record<string, QuizPackage> = isMarketing
     ? Object.fromEntries(
@@ -67,9 +69,10 @@ export default async function LineaPage({ params }: Props) {
   return (
     <main>
       {/* Cabecera: qué es la línea + su foto en proporción original */}
-      <section className="relative overflow-hidden bg-navy pb-16 pt-32 md:pb-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr]">
-          <div>
+      <section className="relative overflow-hidden surf-navy pb-16 pt-32 md:pb-20">
+        <HeroLights />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr]">
+          <div className="rise">
             <nav aria-label="Ruta de navegación" className="mb-6 text-xs text-cream/40">
               <Link href="/" className="hover:text-teal">Inicio</Link> / <Link href="/servicios" className="hover:text-teal">Servicios</Link> /{" "}
               <span className="text-cream/60">{line.name}</span>
@@ -80,7 +83,7 @@ export default async function LineaPage({ params }: Props) {
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-5">
               {line.highlights.map((h) => (
                 <div key={h.label}>
-                  <dd className="text-2xl font-bold text-teal">{h.value}</dd>
+                  <dd className="text-2xl font-bold text-teal">{h.value}{h.value.includes("$") && IVA_LABEL}</dd>
                   <dt className="text-xs text-cream/50">{h.label}</dt>
                 </div>
               ))}
@@ -88,7 +91,7 @@ export default async function LineaPage({ params }: Props) {
             <div className="mt-9 flex flex-wrap gap-3">
               <a
                 href="#paquetes"
-                className="inline-flex rounded-full bg-magenta px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-magenta-light"
+                className="inline-flex rounded-full btn-magenta px-7 py-3.5 text-sm font-semibold text-cream"
               >
                 Ver los {packages.length} paquetes ↓
               </a>
@@ -136,7 +139,7 @@ export default async function LineaPage({ params }: Props) {
 
       {/* Guía por fase de crecimiento */}
       {!isMarketing && (
-      <section className="bg-cream pt-20">
+      <section className="surf-cream pb-8 pt-20">
         <div className="mx-auto max-w-6xl px-6">
           <SectionTitle
             eyebrow="¿En qué fase está tu marca?"
@@ -145,7 +148,7 @@ export default async function LineaPage({ params }: Props) {
           />
           <div className="grid gap-4 md:grid-cols-3">
             {STAGE_ORDER.filter((st) => packages.some((p) => p.stage === st)).map((st) => (
-              <div key={st} className="rounded-card bg-white p-6 ring-1 ring-navy/5">
+              <div key={st} className="rounded-card bg-white p-6 shadow-depth ring-1 ring-navy/5">
                 <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STAGES[st].tone}`}>{STAGES[st].short}</span>
                 <p className="mt-3 text-sm leading-relaxed text-navy/65">{STAGES[st].description}</p>
                 <ul className="mt-4 space-y-1.5">
@@ -160,6 +163,7 @@ export default async function LineaPage({ params }: Props) {
                             <span className="shrink-0 font-normal text-navy/50">
                               {pr.main}
                               {pr.suffix && ` ${pr.suffix}`}
+                              {p.price.amount !== null && IVA_LABEL}
                             </span>
                           </a>
                         </li>
@@ -174,7 +178,7 @@ export default async function LineaPage({ params }: Props) {
       )}
 
       {/* Fichas completas */}
-      <section id="paquetes" className={`scroll-mt-20 bg-cream ${isMarketing ? "pb-2 pt-20" : "py-20"}`}>
+      <section id="paquetes" className={`scroll-mt-20 surf-cream ${isMarketing ? "pb-2 pt-20" : "py-20"}`}>
         <div className="mx-auto max-w-6xl px-6">
           <SectionTitle
             eyebrow="Paquetes"
@@ -190,7 +194,7 @@ export default async function LineaPage({ params }: Props) {
           )}
 
           {line.alwaysIncluded.length > 0 && (
-            <div className="mt-14 rounded-block bg-white p-8 ring-1 ring-navy/5">
+            <div className="mt-14 rounded-block bg-white p-8 shadow-depth ring-1 ring-navy/5">
               <h3 className="text-lg font-bold text-navy">Incluido en todos los paquetes</h3>
               <ul className="mt-5 grid gap-4 md:grid-cols-2">
                 {line.alwaysIncluded.map((t) => (
@@ -221,6 +225,7 @@ export default async function LineaPage({ params }: Props) {
                           {price.prefix && `${price.prefix} `}
                           {price.main}
                           {price.suffix && ` ${price.suffix}`}
+                          {x.price && <IvaNote price={x.price} className="mt-0.5 text-navy/60" />}
                         </p>
                       )}
                     </div>
@@ -237,12 +242,12 @@ export default async function LineaPage({ params }: Props) {
 
       {/* Proceso (en Marketing ya lo cuenta la sección de estrategia) */}
       {line.process.length > 0 && !isMarketing && (
-        <section className="bg-white py-20">
+        <section className="surf-white py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle eyebrow="Cómo trabajamos" title="Un proceso claro, sin improvisar" />
-            <ol className="grid gap-6 md:grid-cols-4">
+            <ol className="linked grid gap-6 md:grid-cols-4">
               {line.process.map((s, i) => (
-                <li key={s.title} className="rounded-card bg-cream p-6">
+                <li key={s.title} className="spot h-full rounded-card bg-white p-6 shadow-depth ring-1 ring-navy/5">
                   <span className="font-display text-3xl text-teal">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="mt-3 font-bold text-navy">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-navy/60">{s.detail}</p>
@@ -255,7 +260,7 @@ export default async function LineaPage({ params }: Props) {
 
       {/* Portafolio relacionado */}
       {projects.length > 0 && (
-        <section className="bg-navy py-20">
+        <section className="surf-navy py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle
               dark
@@ -278,7 +283,7 @@ export default async function LineaPage({ params }: Props) {
 
       {/* Condiciones */}
       {line.conditions.length > 0 && (
-        <section className="bg-cream py-20">
+        <section className="surf-cream py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle eyebrow="Condiciones" title="Lo que debes saber" />
             {/* Mosaico en 3 columnas: los textos de distinto largo se acomodan sin filas vacías */}
@@ -311,7 +316,7 @@ export default async function LineaPage({ params }: Props) {
 
       {/* Artículos relacionados */}
       {posts.length > 0 && (
-        <section className="bg-white py-20">
+        <section className="surf-white py-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionTitle eyebrow="News" title="Para profundizar" />
             <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
