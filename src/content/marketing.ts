@@ -261,8 +261,8 @@ export const questions: {
     id: "pace",
     title: "¿Con qué fuerza quieres establecer tu marca?",
     options: [
-      { value: "3m", label: "Resultados en 3 meses", icon: "plane" },
-      { value: "6m", label: "Resultados en 6 meses", icon: "target" },
+      { value: "3m", label: "Avanzar rápido (3 meses)", icon: "plane" },
+      { value: "6m", label: "Avanzar con ritmo constante (6 meses)", icon: "target" },
       { value: "paso", label: "Consolidar paso a paso", icon: "steps" },
     ],
   },
@@ -304,7 +304,7 @@ export function recommend(a: Answers): Recommendation {
     reasons.push("Como aún no gestionas tus redes, conviene construir la base antes de abrir todos los canales.");
   }
 
-  if (a.pace === "3m" && level >= 2) reasons.push("Quieres resultados en 3 meses: la pauta gestionada acelera el alcance.");
+  if (a.pace === "3m" && level >= 2) reasons.push("Quieres avanzar rápido: la pauta gestionada acelera el alcance.");
   if (a.pace === "paso") reasons.push("Prefieres consolidar paso a paso: el plan puede escalar cuando lo necesites.");
 
   let slug: string;
