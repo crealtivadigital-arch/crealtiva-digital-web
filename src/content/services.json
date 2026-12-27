@@ -103,7 +103,7 @@
         },
         {
           "q": "¿El presupuesto de pauta está incluido?",
-          "a": "No. El presupuesto de anuncios se paga directamente a la plataforma desde tu tarjeta. Los planes Elemental y Full House incluyen la gestión de campañas, no la inversión."
+          "a": "No. El presupuesto de anuncios lo pagas tú directamente a la plataforma. Los planes Elemental y Full House incluyen la gestión de campañas, no la inversión."
         },
         {
           "q": "¿Qué plan me conviene si solo quiero una red social?",
@@ -443,7 +443,7 @@
       "conditions": [
         {
           "title": "Presupuesto de anuncios",
-          "detail": "No está incluido: se paga directamente desde la tarjeta del cliente a Meta, Google o TikTok. Cada paquete indica la inversión sugerida."
+          "detail": "No está incluido: el cliente lo paga directamente a Meta, Google o TikTok. Cada paquete indica la inversión sugerida."
         },
         {
           "title": "Cuentas publicitarias",
@@ -453,7 +453,7 @@
       "faqs": [
         {
           "q": "¿El presupuesto de pauta está incluido en el servicio?",
-          "a": "No. El presupuesto se paga directamente a Meta, Google o TikTok desde tu tarjeta. Crealtiva cobra únicamente la tarifa de gestión de las campañas."
+          "a": "No. El presupuesto lo pagas tú directamente a Meta, Google o TikTok. Crealtiva cobra únicamente la tarifa de gestión de las campañas."
         },
         {
           "q": "¿Cuánto presupuesto necesito para empezar?",

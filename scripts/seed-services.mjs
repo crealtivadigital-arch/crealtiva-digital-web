@@ -430,7 +430,7 @@ const lines = [
     faqs: faq([
       ["¿Cuánto tiempo tarda en verse resultados?", "Los primeros cambios visibles (consistencia y engagement inicial) se notan entre las semanas 3 y 4. Para evaluar conversiones y crecimiento sostenido sugerimos un periodo mínimo de 3 meses."],
       ["¿Necesito firmar un contrato de permanencia?", "No hay permanencia forzosa: trabajamos con compromisos mensuales renovables. Aun así, recomendamos 3 meses para que la estrategia entregue métricas relevantes."],
-      ["¿El presupuesto de pauta está incluido?", "No. El presupuesto de anuncios se paga directamente a la plataforma desde tu tarjeta. Los planes Elemental y Full House incluyen la gestión de campañas, no la inversión."],
+      ["¿El presupuesto de pauta está incluido?", "No. El presupuesto de anuncios lo pagas tú directamente a la plataforma. Los planes Elemental y Full House incluyen la gestión de campañas, no la inversión."],
       ["¿Qué plan me conviene si solo quiero una red social?", "Los planes Bite están pensados para un solo canal: Bite Meta (Facebook e Instagram), Bite TikTok o Bite LinkedIn."],
       ["¿Puedo cambiar de plan durante el servicio?", "Sí. Puedes escalar o ajustar tu plan según las necesidades de tu negocio en cada etapa."],
     ]),
@@ -563,11 +563,11 @@ const lines = [
     process: [],
     extras: null,
     conditions: [
-      { title: "Presupuesto de anuncios", detail: "No está incluido: se paga directamente desde la tarjeta del cliente a Meta, Google o TikTok. Cada paquete indica la inversión sugerida." },
+      { title: "Presupuesto de anuncios", detail: "No está incluido: el cliente lo paga directamente a Meta, Google o TikTok. Cada paquete indica la inversión sugerida." },
       { title: "Cuentas publicitarias", detail: "Las cuentas y los datos de las campañas siempre están a nombre del cliente." },
     ],
     faqs: faq([
-      ["¿El presupuesto de pauta está incluido en el servicio?", "No. El presupuesto se paga directamente a Meta, Google o TikTok desde tu tarjeta. Crealtiva cobra únicamente la tarifa de gestión de las campañas."],
+      ["¿El presupuesto de pauta está incluido en el servicio?", "No. El presupuesto lo pagas tú directamente a Meta, Google o TikTok. Crealtiva cobra únicamente la tarifa de gestión de las campañas."],
       ["¿Cuánto presupuesto necesito para empezar?", "Cada paquete indica una inversión sugerida en anuncios; la ajustamos contigo en el diagnóstico."],
       ["¿Puedo contratar solo un canal?", "Sí. Puedes contratar campañas de Meta, Google o TikTok por separado, o combinarlas según tu presupuesto y objetivos."],
       ["¿Cómo miden el retorno de las campañas?", "Configuramos píxeles y eventos de conversión para rastrear leads, ventas y formularios, y calcular el costo real por resultado."],
