@@ -246,3 +246,15 @@ body {
   .btn-magenta:hover { transform: none; }
   .btn-magenta:hover::after { transform: translateX(-110%); }
 }
+
+/* Fondo de la ciudad digital: noche navy con luz turquesa al centro y magenta en el borde */
+.city-panel {
+  background:
+    radial-gradient(70% 60% at 50% 55%, rgb(21 154 162 / 0.28), transparent 70%),
+    radial-gradient(55% 45% at 95% 5%, rgb(234 27 126 / 0.2), transparent 70%),
+    linear-gradient(160deg, #20203a, #10101d);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 24px 60px -24px rgb(0 0 0 / 0.7);
+}

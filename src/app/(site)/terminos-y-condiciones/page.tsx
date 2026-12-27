@@ -64,7 +64,7 @@ const sections: LegalSection[] = [
         {IVA_ACTIVO ? (
           <li>
             Los precios publicados no incluyen IVA. Se factura el valor del servicio más el IVA vigente (15 %), y junto a
-            cada precio mostramos el valor final con IVA.
+            cada precio mostramos el precio final incluido IVA.
           </li>
         ) : (
           <li>

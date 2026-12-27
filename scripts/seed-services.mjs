@@ -76,7 +76,7 @@ function parseCatalog(md) {
       continue;
     }
     if ((m = line.match(/^### (.+)$/)) && category) {
-      p = { category, name: m[1].trim(), recurrence: "", desc: [], includes: [], excludes: [], pvp: null, card: null, upsells: [], notes: [] };
+      p = { category, name: m[1].trim(), recurrence: "", desc: [], includes: [], excludes: [], pvp: null, upsells: [], notes: [] };
       products.push(p);
       section = "fields";
       continue;
@@ -94,7 +94,6 @@ function parseCatalog(md) {
     else if (section === "desc" && line.trim()) p.desc.push(line.trim());
     else if ((section === "includes" || section === "excludes") && line.startsWith("- ")) p[section].push(line.slice(2));
     else if (section === "prices" && (m = line.match(/^\| Precio base \(PVP\) \| (.+) \|$/))) p.pvp = money(m[1]);
-    else if (section === "prices" && (m = line.match(/^\| Precio con tarjeta.*\| (.+) \|$/))) p.card = money(m[1]);
     else if (section === "upsells" && line.startsWith("| ") && !/^\| (Upsell|---)/.test(line)) {
       const cells = line.split("|").slice(1, -1).map((c) => c.trim());
       if (cells.length >= 4) p.upsells.push({ name: cells[0], detail: cells[1], pvp: money(cells[3]) });
@@ -235,7 +234,7 @@ function toPackage(p, order) {
     idealFor,
     details,
     addons: p.upsells.map((u) => ({ name: fix(u.name.replace(/^CAMPAÑAS ADS/, "Campañas Ads")), detail: fix(u.detail), price: usd(u.pvp, "fijo") })),
-    price: usd(p.pvp, mode, p.card && mode === "mensual" ? `Con tarjeta (+5%): $${p.card.toLocaleString("es-EC")}` : undefined),
+    price: usd(p.pvp, mode),
     featured: featured.has(name),
     order,
   };
@@ -401,7 +400,7 @@ const lines = [
     summary: "Estrategia, producción de contenido, community management y reportes en una suscripción mensual.",
     intro: "Operamos como tu departamento de marketing externo: estrategia, producción mensual de contenido, publicación, comunidad y métricas en Meta, TikTok y LinkedIn. Sin armar un equipo interno.",
     keyPoints: ["Estrategia y plan de contenido mensual", "Producción mensual de videos, gráficas e historias", "Community manager en Meta, TikTok o LinkedIn", "Calibración y optimización de tus perfiles"],
-    cover: ["https://res.cloudinary.com/dhua4dpza/image/upload/v1792392798/portada-nico-y-alexis.webp", "Estrategas de Crealtiva Digital planificando contenido"],
+    cover: ["https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/equipo-crealtiva-estudio.webp", "Estrategas de Crealtiva Digital planificando contenido"],
     highlights: [
       { value: minPrice("marketing-digital"), label: "Plan mensual" },
       { value: "4–13", label: "Videos al mes" },
@@ -420,7 +419,6 @@ const lines = [
       { title: "Propiedad intelectual", detail: "El cliente recibe los formatos finales (.mp4, .jpg). Los archivos crudos y editables son propiedad de Crealtiva Digital." },
       { title: "Periodo de maduración", detail: "Se sugiere un mínimo de 3 meses para que los algoritmos y la estrategia entreguen métricas relevantes." },
       { title: "Inversión en anuncios", detail: "El presupuesto de pauta no está incluido: se paga directamente a Meta, TikTok o Google." },
-      { title: "Pago con tarjeta", detail: "Los pagos con tarjeta tienen un recargo del 5% sobre el precio base." },
       { title: "Sin permanencia obligatoria", detail: "El contrato se renueva mes a mes: te quedas por la calidad de la gestión y los resultados, no por una cláusula." },
       { title: "Tus cuentas son tuyas", detail: "Las cuentas de tus redes y sus datos siempre están a nombre de tu empresa." },
       { title: "Lo que necesitamos de ti", detail: "La información de tu negocio para el brief y, si ya lo tienes, tu kit creativo: logo, manual de marca y tipografías." },
@@ -550,7 +548,7 @@ const lines = [
     summary: "Campañas en Meta, Google y TikTok Ads con tarifa de gestión fija y creativos incluidos. Tus cuentas siempre son tuyas.",
     intro: "Creamos y gestionamos tus campañas en Meta, Google y TikTok con una tarifa de gestión fija, sin porcentaje sobre tu inversión. El presupuesto de anuncios lo pagas directo a la plataforma.",
     keyPoints: ["Meta, Google y TikTok Ads", "Tarifa de gestión fija, sin porcentaje sobre tu inversión", "Creativos y copys incluidos en cada campaña", "Calibración de píxeles y reporte de resultados"],
-    cover: ["https://res.cloudinary.com/dhua4dpza/image/upload/v1792392797/nico-portada.webp", "Especialista de pauta digital revisando campañas"],
+    cover: ["https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/estratega-tablet.webp", "Especialista de pauta digital revisando campañas"],
     highlights: [
       { value: minPrice("trafficker-digital", (p) => p.badge === "Meta Ads"), label: "Meta Ads" },
       { value: minPrice("trafficker-digital", (p) => p.badge === "Google Ads"), label: "Google Ads" },

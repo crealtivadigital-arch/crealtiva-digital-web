@@ -62,7 +62,7 @@ export default function AddonCard({ addon, index }: { addon: Extra; index: numbe
           </div>
           <p className="mt-1 text-xs leading-relaxed text-navy/65">{info?.what ?? addon.detail}</p>
           {addon.price && finalPrice(addon.price) && (
-            <p className="mt-1 text-xs text-navy/60">Precio final con IVA: {finalPrice(addon.price)}</p>
+            <p className="mt-1 text-xs text-navy/60">Precio final incluido IVA: {finalPrice(addon.price)}</p>
           )}
           {info && (
             <>

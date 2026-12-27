@@ -415,14 +415,6 @@
     "width": 2000,
     "height": 1125
   },
-  "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392797/nico-portada.webp": {
-    "width": 1829,
-    "height": 2560
-  },
-  "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392798/portada-nico-y-alexis.webp": {
-    "width": 1278,
-    "height": 1040
-  },
   "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392799/equipo-crealtiva-digital.png": {
     "width": 1500,
     "height": 940
@@ -602,5 +594,25 @@
   "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392840/producto-4.jpg": {
     "width": 2560,
     "height": 1707
+  },
+  "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/equipo-crealtiva-completo.webp": {
+    "width": 2000,
+    "height": 1428
+  },
+  "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/equipo-crealtiva-estudio.webp": {
+    "width": 2000,
+    "height": 1429
+  },
+  "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/equipo-produccion-duo.webp": {
+    "width": 2000,
+    "height": 1428
+  },
+  "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/especialista-tablet.webp": {
+    "width": 2000,
+    "height": 1428
+  },
+  "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/estratega-tablet.webp": {
+    "width": 1429,
+    "height": 2000
   }
 }

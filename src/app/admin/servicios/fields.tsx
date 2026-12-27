@@ -149,7 +149,7 @@ export function PriceInput({ value, onChange, compact }: { value: Price | undefi
         </label>
       )}
       {value && !compact && (
-        <input value={price.note ?? ""} onChange={(e) => onChange({ ...price, note: e.target.value || undefined })} placeholder="Nota (ej. con tarjeta +5 %)" className="min-w-0 flex-1 rounded-lg border border-navy/10 bg-white px-2 py-1.5" />
+        <input value={price.note ?? ""} onChange={(e) => onChange({ ...price, note: e.target.value || undefined })} placeholder="Nota (ej. pago único)" className="min-w-0 flex-1 rounded-lg border border-navy/10 bg-white px-2 py-1.5" />
       )}
     </div>
   );

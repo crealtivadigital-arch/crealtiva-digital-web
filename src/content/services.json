@@ -64,10 +64,6 @@
           "detail": "El presupuesto de pauta no está incluido: se paga directamente a Meta, TikTok o Google."
         },
         {
-          "title": "Pago con tarjeta",
-          "detail": "Los pagos con tarjeta tienen un recargo del 5% sobre el precio base."
-        },
-        {
           "title": "Sin permanencia obligatoria",
           "detail": "El contrato se renueva mes a mes: te quedas por la calidad de la gestión y los resultados, no por una cláusula."
         },
@@ -120,8 +116,8 @@
       ],
       "order": 1,
       "cover": {
-        "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392798/portada-nico-y-alexis.webp",
-        "alt": "Estrategas de Crealtiva Digital planificando contenido"
+        "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/equipo-crealtiva-estudio.webp",
+        "alt": "Equipo de Crealtiva Digital"
       },
       "visible": true
     },
@@ -478,7 +474,7 @@
       ],
       "order": 5,
       "cover": {
-        "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392797/nico-portada.webp",
+        "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/estratega-tablet.webp",
         "alt": "Especialista de pauta digital revisando campañas"
       },
       "visible": true
@@ -666,8 +662,7 @@
             "price": {
               "amount": 900,
               "currency": "USD",
-              "mode": "mensual",
-              "note": "Con tarjeta (+5%): $945"
+              "mode": "mensual"
             }
           }
         }
@@ -719,8 +714,7 @@
       "price": {
         "amount": 325,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $341,25"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 2,
@@ -789,8 +783,7 @@
       "price": {
         "amount": 500,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $525"
+        "mode": "mensual"
       },
       "featured": true,
       "order": 4,
@@ -842,8 +835,7 @@
             "price": {
               "amount": 900,
               "currency": "USD",
-              "mode": "mensual",
-              "note": "Con tarjeta (+5%): $945"
+              "mode": "mensual"
             }
           }
         }
@@ -895,8 +887,7 @@
       "price": {
         "amount": 380,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $399"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 3,
@@ -948,8 +939,7 @@
             "price": {
               "amount": 900,
               "currency": "USD",
-              "mode": "mensual",
-              "note": "Con tarjeta (+5%): $945"
+              "mode": "mensual"
             }
           }
         }
@@ -1001,8 +991,7 @@
       "price": {
         "amount": 300,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $315"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 1,
@@ -1070,8 +1059,7 @@
       "price": {
         "amount": 500,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $525"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 5,
@@ -1113,8 +1101,7 @@
       "price": {
         "amount": 900,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $945"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 6,
@@ -1158,8 +1145,7 @@
       "price": {
         "amount": 1350,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $1.417,5"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 7,
@@ -2393,8 +2379,7 @@
       "price": {
         "amount": 120,
         "currency": "USD",
-        "mode": "mensual",
-        "note": "Con tarjeta (+5%): $126"
+        "mode": "mensual"
       },
       "featured": false,
       "order": 4,

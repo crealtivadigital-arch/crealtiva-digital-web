@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "¿Los precios de la web son finales?",
-    a: `Son referenciales y están en dólares.${IVA_ACTIVO ? " Junto a cada uno verás el valor final con IVA." : ""} El precio definitivo, el alcance y los plazos se confirman en la cotización que te enviamos para tu caso.`,
+    a: `Son referenciales y están en dólares.${IVA_ACTIVO ? " Junto a cada uno verás el precio final incluido IVA." : ""} El precio definitivo, el alcance y los plazos se confirman en la cotización que te enviamos para tu caso.`,
   },
   {
     q: "¿La inversión en pauta está incluida?",
