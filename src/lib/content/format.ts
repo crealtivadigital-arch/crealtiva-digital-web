@@ -1,5 +1,5 @@
 import { IVA_ACTIVO, IVA_TASA } from "@/lib/constants";
-import type { Price, Stage } from "./types";
+import type { Package, Price, Stage } from "./types";
 
 // Etiqueta corta para precios en línea (chips, selectores, listas)
 export const IVA_LABEL = IVA_ACTIVO ? " + IVA" : "";
@@ -12,6 +12,19 @@ export function finalPrice(price: Price): string | null {
   const main = `$${total.toLocaleString("es-EC", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
   const { prefix, suffix } = formatPrice(price);
   return [prefix?.toLowerCase(), main, suffix].filter(Boolean).join(" ");
+}
+
+// Precios escritos dentro de textos del catálogo (mantenimiento anual, valor por video).
+// La inversión en pauta no pasa por aquí: se paga a la plataforma, no a Crealtiva.
+export function withIvaInTexts(p: Package): Package {
+  if (!IVA_ACTIVO) return p;
+  return {
+    ...p,
+    includes: p.includes.map((t) => t.replace(/(\$\d+ al año)(?! \+ IVA)/g, `$1${IVA_LABEL}`)),
+    details: p.details?.map((d) =>
+      d.label === "Valor por video" && d.value.includes("$") && !d.value.includes("IVA") ? { ...d, value: d.value + IVA_LABEL } : d
+    ),
+  };
 }
 
 export function formatPrice(price: Price): { main: string; prefix?: string; suffix?: string } {

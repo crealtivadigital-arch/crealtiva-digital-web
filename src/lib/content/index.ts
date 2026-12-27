@@ -5,6 +5,7 @@ import portfolioData from "@/content/portfolio.json";
 import postsData from "@/content/posts.json";
 import portfolioCategoriesData from "@/content/portfolio-categories.json";
 import { readDoc } from "@/lib/db";
+import { withIvaInTexts } from "./format";
 import type { Package, PortfolioCategory, Post, Project, ServiceLine } from "./types";
 
 // Único punto de lectura del contenido. Las páginas no importan los JSON directamente:
@@ -62,9 +63,9 @@ export async function getServiceLine(slug: string): Promise<ServiceLine | undefi
 
 export async function getPackages(lineSlug?: string): Promise<Package[]> {
   const visible = new Set((await getServiceLines()).map((l) => l.slug));
-  return (await getServicesDoc()).packages.filter(
-    (p) => !p.hidden && visible.has(p.lineSlug) && (!lineSlug || p.lineSlug === lineSlug)
-  );
+  return (await getServicesDoc()).packages
+    .filter((p) => !p.hidden && visible.has(p.lineSlug) && (!lineSlug || p.lineSlug === lineSlug))
+    .map(withIvaInTexts);
 }
 
 export async function getPackage(lineSlug: string, slug: string): Promise<Package | undefined> {

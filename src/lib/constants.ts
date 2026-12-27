@@ -1,10 +1,9 @@
 export const WA = "593959227420";
 export const EMAIL = "info@crealtivadigital.com";
 
-// IVA: al activarlo, cada precio muestra "+ IVA" y su precio final, y cambian Términos y preguntas frecuentes.
-// APAGADO hasta que el dueño confirme que el RUC ya está habilitado para cobrar IVA.
-// Para verlo en local sin publicarlo: NEXT_PUBLIC_IVA_ACTIVO=1
-export const IVA_ACTIVO = process.env.NEXT_PUBLIC_IVA_ACTIVO === "1";
+// IVA: activo, cada precio muestra "+ IVA" y su precio final, y se ajustan Términos y preguntas frecuentes.
+// Para apagarlo: NEXT_PUBLIC_IVA_ACTIVO=0 y volver a desplegar.
+export const IVA_ACTIVO = process.env.NEXT_PUBLIC_IVA_ACTIVO !== "0";
 export const IVA_TASA = 0.15;
 
 export const wa = (msg: string) =>
