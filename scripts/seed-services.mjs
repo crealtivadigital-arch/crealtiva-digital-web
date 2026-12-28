@@ -149,6 +149,9 @@ const names = {
   "Modelo para Fotografia": "Modelo para Fotografía",
   "Modelo Para Videos Redes sociales": "Modelo para Videos de Redes Sociales",
   "Contenido para campañas Publicitarias": "Contenido para Campañas Publicitarias",
+  "Inmobiliario Esencial · Terrenos y Departamentos": "Inmobiliario Esencial",
+  "Inmobiliario Estándar · Casas y Departamentos grandes": "Inmobiliario Estándar",
+  "Inmobiliario Completo · Casas y Propiedades de alto valor": "Inmobiliario Completo",
 };
 
 function describe(p) {
@@ -170,7 +173,11 @@ const categoryToLine = {
   "Producción · Video UGC": "modelos-contenido-organico",
   "Producción · Fotografía": "fotografia-de-producto",
   "Modelos e Influencers": "modelos-contenido-organico",
+  Inmobiliarias: "fotografia-video-inmobiliario",
 };
+
+// En el catálogo pero sin página en el sitio (Manual de Marca): se avisa al generar y no se publica
+const notPublished = new Set(["Diseño grafico"]);
 
 // Video UGC y Modelos e Influencers se venden como una sola línea; la etiqueta distingue el tipo
 const subgroup = {
@@ -317,13 +324,40 @@ const overrides = {
   "Modelo para Videos de Redes Sociales": { summary: "Modelo para filmación de videos orgánicos para redes sociales. Ideal para tiendas de ropa y marcas de experiencia." },
   "Contenido para Campañas Publicitarias": { summary: "Modelo para filmación y fotografía de campañas publicitarias, con derechos de uso en anuncios incluidos." },
   "Sistemas Institucionales a Medida": { tagline: "Plataformas transaccionales" },
+  "Inmobiliario Esencial": {
+    tagline: "Terrenos y departamentos",
+    summary: "Tomas con dron, fotografías y un video promocional para atraer compradores y visitas a tu terreno o departamento.",
+    idealFor: ["Terrenos en venta", "Departamentos estándar de una planta"],
+    coverage: "1 video",
+  },
+  "Inmobiliario Estándar": {
+    tagline: "Casas y departamentos grandes",
+    summary: "Tomas con dron, fotografías y dos videos: uno para anuncios y otro explicativo para compartir con los interesados.",
+    idealFor: ["Casas estándar", "Departamentos grandes"],
+    coverage: "2 videos",
+  },
+  "Inmobiliario Completo": {
+    tagline: "Casas y propiedades de alto valor",
+    summary: "Todo incluido: tomas con dron, fotografías, dos videos, modelo que presenta la propiedad y recorrido virtual 360.",
+    idealFor: ["Casas", "Propiedades de alto valor"],
+    coverage: "2 videos + recorrido 360",
+  },
 };
 
 function applyOverrides(pkg) {
   const o = overrides[pkg.name];
   if (!o) return pkg;
-  const { capacity, ...rest } = o;
-  if (capacity) pkg.details = [{ label: "Capacidad", value: capacity }, ...pkg.details];
+  const { capacity, coverage, ...rest } = o;
+  if (capacity) {
+    pkg.details = [{ label: "Capacidad", value: capacity }, ...pkg.details];
+    pkg.includes = pkg.includes.filter((i) => i !== capacity); // ya va en el panel de detalles
+  }
+  if (coverage)
+    pkg.details = [
+      { label: "Precio", value: "Por propiedad" },
+      { label: "Zona", value: "Quito" },
+      { label: "Video", value: coverage },
+    ];
   return { ...pkg, ...rest };
 }
 
@@ -342,6 +376,10 @@ const products = parseCatalog(readFileSync(catalogPath, "utf8"));
 const packages = [];
 const counters = {};
 for (const p of products) {
+  if (notPublished.has(p.category)) {
+    console.log(`(sin publicar) ${p.name}`);
+    continue;
+  }
   const line = categoryToLine[p.category];
   if (!line) throw new Error(`Categoría sin línea asignada: ${p.category}`);
   counters[line] = (counters[line] ?? 0) + 1;
@@ -529,7 +567,7 @@ const lines = [
       title: "Proyectos especiales",
       items: [
         { name: "Cobertura de eventos", detail: "Premiaciones, conferencias, lanzamientos corporativos. Cotización según alcance del evento y horas de producción.", price: usd(null, "cotizar") },
-        { name: "Arquitectura y real estate", detail: "Fotografía de espacios comerciales, oficinas y propiedades, con ángulos amplios y corrección de líneas.", price: usd(null, "cotizar") },
+        { name: "Arquitectura y espacios comerciales", detail: "Fotografía de locales, oficinas y espacios comerciales, con ángulos amplios y corrección de líneas. Para vender una propiedad están los paquetes de Fotografía y Video Inmobiliario.", price: usd(null, "cotizar") },
         { name: "Branding corporativo", detail: "Sesiones de equipo humano, headshots corporativos y fotografía de instalaciones para web y materiales B2B.", price: usd(null, "cotizar") },
       ],
     },
@@ -540,6 +578,47 @@ const lines = [
       ["¿Los precios son finales?", "Son precios desde y pueden variar según la complejidad del producto y el alcance final de la sesión."],
     ]),
     order: 4,
+  },
+  {
+    slug: "fotografia-video-inmobiliario",
+    name: "Fotografía y Video Inmobiliario",
+    tagline: "Muestra la propiedad antes de la visita",
+    summary: "Dron, fotografías y video para vender terrenos, departamentos y casas en Quito, con modelo y recorrido virtual 360 opcionales.",
+    intro: "Producimos el material para vender tu propiedad: tomas con dron, fotografías, video para anuncios y recorrido virtual 360. Tres paquetes con precio por propiedad, según lo que vendes.",
+    keyPoints: ["Tomas con dron en todos los paquetes", "Videos para anuncios y para compartir con interesados", "Modelo que presenta la propiedad a cámara", "Recorrido virtual 360 para compartir por enlace"],
+    cover: ["https://res.cloudinary.com/dhua4dpza/image/upload/v1782262350/produccion_y_experiencias_10_j6zt7h.jpg", "Familia sentada frente a su casa nueva en una sesión inmobiliaria de Crealtiva"],
+    highlights: [
+      { value: minPrice("fotografia-video-inmobiliario"), label: "Por propiedad" },
+      { value: "Dron", label: "Incluido en todos" },
+      { value: "360", label: "Recorrido virtual" },
+      { value: "Quito", label: "Cobertura" },
+    ],
+    alwaysIncluded: [
+      { title: "Tomas con dron", detail: "La propiedad y su entorno vistos desde el aire." },
+      { title: "Fotografías", detail: "Imágenes de la propiedad para tus publicaciones." },
+      { title: "Filmación del espacio", detail: "Interiores y exteriores según el tipo de propiedad." },
+      { title: "Video promocional", detail: "Pensado para atraer compradores y visitas." },
+    ],
+    process: [],
+    extras: null,
+    conditions: [
+      { title: "Precio por propiedad", detail: "Cada paquete cubre una propiedad ubicada en Quito." },
+      { title: "Fuera de Quito", detail: "Tiene un recargo adicional según la zona. Escríbenos la ubicación y te lo confirmamos." },
+      { title: "Imagen del modelo", detail: "Se usa solo para promocionar esa propiedad. No se puede usar en otra ni replicar o modificar con IA." },
+      { title: "Recorrido virtual 360", detail: "El enlace para compartir se mantiene activo por 6 meses." },
+      { title: "Anuncios", detail: "Los paquetes entregan el material. El presupuesto de pauta y la gestión de campañas se contratan aparte, en Trafficker Digital." },
+      { title: "Medidas y planos", detail: "No incluimos toma de medidas, topografía ni planos." },
+    ],
+    faqs: faq([
+      ["¿Qué paquete me conviene?", "Esencial para terrenos y departamentos estándar de una planta; Estándar para casas y departamentos grandes; Completo para casas y propiedades de alto valor que necesitan modelo y recorrido 360."],
+      ["¿El precio es por propiedad?", "Sí. Cada paquete cubre una propiedad ubicada en Quito."],
+      ["¿Trabajan fuera de Quito?", "Sí, con un recargo adicional según la zona. Envíanos la ubicación y te confirmamos el valor."],
+      ["¿Qué diferencia hay entre los dos videos?", "El promocional está hecho para anuncios y busca atraer interesados. El explicativo es más extenso y sirve para compartirlo con quien ya preguntó por la propiedad."],
+      ["¿Puedo presentar yo la propiedad en el video?", "Sí. En el paquete Estándar el vendedor puede presentarla. Si prefieres un modelo que hable a cámara, está incluido en el Completo y se puede agregar al Esencial y al Estándar."],
+      ["¿Puedo agregar el recorrido virtual 360?", "Sí, como complemento en Esencial y Estándar. El Completo ya lo incluye."],
+      ["¿También publican los anuncios?", "Los paquetes no incluyen pauta ni gestión de campañas. Puedes contratarlas en nuestra línea de Trafficker Digital."],
+    ]),
+    order: 5,
   },
   {
     slug: "trafficker-digital",
@@ -573,7 +652,7 @@ const lines = [
       ["¿Cómo miden el retorno de las campañas?", "Configuramos píxeles y eventos de conversión para rastrear leads, ventas y formularios, y calcular el costo real por resultado."],
       ["¿Cuánto tiempo toma ver resultados?", "Las campañas necesitan al menos 2 a 3 semanas para que el algoritmo aprenda y optimice."],
     ]),
-    order: 5,
+    order: 6,
   },
   {
     slug: "diseno-web",
@@ -602,7 +681,7 @@ const lines = [
       ["¿Qué pasa después del primer año?", "El mantenimiento y la garantía del primer año están incluidos. Desde el segundo año aplica un valor anual según el producto."],
       ["¿Puedo vender en línea con mi web?", "Para carrito y pagos en línea necesitas un sistema a medida; las webs estándar captan clientes por formulario y WhatsApp."],
     ]),
-    order: 6,
+    order: 7,
   },
   {
     slug: "optimizacion-procesos",
@@ -631,7 +710,7 @@ const lines = [
       ["¿Necesito conocimientos técnicos?", "No. Las implementamos, las probamos y capacitamos a tu equipo para supervisarlas."],
       ["¿Trabajan con el software de mi empresa?", "Si tu software tiene API o webhooks, podemos integrarlo. Si no, evaluamos alternativas en el diagnóstico inicial."],
     ]),
-    order: 7,
+    order: 8,
   },
 ].map(({ cover, ...l }) => ({ ...l, cover: { src: cover[0], alt: cover[1] }, visible: true }));
 
@@ -672,6 +751,9 @@ const profile = {
   "Web Corporativa Started": ["crecimiento", "Tu web no refleja la autoridad de tu empresa ni te deja publicar novedades."],
   "Portafolio Comercial Digital": ["crecimiento", "Necesitas mostrar tus productos y publicar noticias desde un solo panel."],
   "Sistemas Institucionales a Medida": ["consolidacion", "Tu operación necesita usuarios, pagos en línea, reservas o inventarios en una sola plataforma."],
+  "Inmobiliario Esencial": ["arranque", "Tu terreno o departamento no destaca entre los anuncios y recibe pocas consultas."],
+  "Inmobiliario Estándar": ["crecimiento", "Los interesados piden más información y necesitas mostrarles la casa completa antes de la visita."],
+  "Inmobiliario Completo": ["consolidacion", "Tu propiedad es de alto valor y necesita una presentación a su altura."],
   Automatizaciones: ["arranque", "Tu equipo pierde horas en tareas repetitivas que podrían hacerse solas."],
   "Agentes con IA": ["crecimiento", "Necesitas atender, dar seguimiento y analizar datos sin sumar personal."],
   Ecosistemas: ["consolidacion", "Quieres que departamentos completos operen de forma coordinada y autónoma."],
@@ -702,6 +784,10 @@ function solve(text, pkg) {
   const t = text.toLowerCase();
   // Lo que nunca se vende: presupuestos de terceros, alquileres, insumos y restricciones de uso
   if (/presupuesto|valor(es)? de pauta|pago directo|pauta comercial|alquiler|locaci|indumentaria|platos de producci|replicaci|difusión de imagen después|^páginas adicionales|exclusividad|mensajes de (clientes|las plataformas)/.test(t)) return undefined;
+  if (/^toma de medidas|^traslado|imagen del modelo/.test(t)) return undefined;
+  if (/modelo o presentador/.test(t)) return addon(pkg, /modelo/i);
+  if (/recorrido virtual/.test(t)) return addon(pkg, /recorrido/i);
+  if (/^video explicativo/.test(t)) return asPackage(findPkg("inmobiliario-estandar"));
   if (/derechos de imagen de por vida/.test(t)) return addon(pkg, /extendido/i);
   if (/uso de imagen en campaña/.test(t)) return addon(pkg, /campañas ads/i);
   if (/pauta|campañas? de (pauta|ads)|gestión de (las )?campañas|programación de ads/.test(t))

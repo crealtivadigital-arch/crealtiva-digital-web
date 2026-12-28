@@ -3,6 +3,7 @@ import AddonCard from "@/components/site/AddonCard";
 import IvaNote from "@/components/site/IvaNote";
 import ExclusionList from "@/components/site/ExclusionList";
 import { IVA_LABEL, STAGES, formatPrice } from "@/lib/content/format";
+import { REAL_ESTATE_LINE } from "@/lib/content/links";
 import { wa } from "@/lib/constants";
 import type { Package } from "@/lib/content/types";
 
@@ -28,7 +29,9 @@ export default function ProductSheet({ pkg, lineName }: ProductSheetProps) {
         {/* Contenido */}
         <div className="p-6 md:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded-full px-3 py-1 text-xs font-semibold ${stage.tone}`}>{stage.label}</span>
+            {pkg.lineSlug !== REAL_ESTATE_LINE && (
+              <span className={`rounded-full px-3 py-1 text-xs font-semibold ${stage.tone}`}>{stage.label}</span>
+            )}
             {pkg.badge && <span className="rounded-full bg-navy/5 px-3 py-1 text-xs font-semibold text-navy/60">{pkg.badge}</span>}
             {pkg.featured && <span className="rounded-full bg-magenta px-3 py-1 text-xs font-semibold text-cream">Más elegido</span>}
           </div>

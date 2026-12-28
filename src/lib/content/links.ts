@@ -4,6 +4,9 @@ import { slugify } from "@/lib/sanitize";
 // muestra además esos paquetes en su formato "Redes".
 export const SOCIAL_VIDEO_LINE = "videos-para-redes-sociales";
 
+// Inmobiliario se elige por tipo de propiedad: no usa las fases de crecimiento de marca
+export const REAL_ESTATE_LINE = "fotografia-video-inmobiliario";
+
 export function lineHref(slug: string): string {
   return `/servicios/${slug}`;
 }

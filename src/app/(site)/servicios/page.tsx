@@ -8,7 +8,7 @@ import { getPackages, getServiceLines } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Servicios — Marketing, producción, pauta, web y automatización",
   description:
-    "Servicios de Crealtiva Digital en Quito: marketing digital, videos para redes sociales, modelos para contenido orgánico (UGC e influencers), fotografía de producto, trafficker digital, diseño web y automatización con IA.",
+    "Servicios de Crealtiva Digital en Quito: marketing digital, videos para redes sociales, modelos para contenido orgánico (UGC e influencers), fotografía de producto, fotografía y video inmobiliario, trafficker digital, diseño web y automatización con IA.",
   alternates: { canonical: "/servicios" },
 };
 
@@ -18,6 +18,7 @@ const shortNames: Record<string, string> = {
   "videos-para-redes-sociales": "Videos para redes",
   "modelos-contenido-organico": "Modelos",
   "fotografia-de-producto": "Fotografía",
+  "fotografia-video-inmobiliario": "Inmobiliario",
   "trafficker-digital": "Publicidad Ads",
   "diseno-web": "Sitios web",
   "optimizacion-procesos": "Procesos con IA",

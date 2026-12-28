@@ -13,11 +13,13 @@ import PackageQuiz, { type QuizPackage } from "@/components/marketing/PackageQui
 import PackageCompare, { type ComparePackage } from "@/components/marketing/PackageCompare";
 import PackageFamilies from "@/components/marketing/PackageFamilies";
 import { familyOf } from "@/content/marketing";
+import RealEstateGuide from "@/components/site/RealEstateGuide";
 import IvaNote from "@/components/site/IvaNote";
 import HeroLights from "@/components/site/HeroLights";
 import FAQ from "@/components/FAQ";
-import { formatPrice, getPackages, getPosts, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
+import { formatPrice, getPackages, getPortfolioCategories, getPosts, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
 import { finalPrice, IVA_LABEL, STAGES, STAGE_ORDER } from "@/lib/content/format";
+import { REAL_ESTATE_LINE } from "@/lib/content/links";
 import { wa } from "@/lib/constants";
 
 type Props = { params: Promise<{ linea: string }> };
@@ -53,6 +55,9 @@ export default async function LineaPage({ params }: Props) {
 
   // Marketing Digital tiene su propia guía: estrategia, quiz, familias de planes y comparador
   const isMarketing = line.slug === "marketing-digital";
+  // Inmobiliario: guía por tipo de propiedad y galería del rubro en el portafolio
+  const isRealEstate = line.slug === REAL_ESTATE_LINE;
+  const gallery = isRealEstate ? ((await getPortfolioCategories()).find((c) => c.slug === "inmobiliario")?.photos ?? []).filter((p) => p.src !== line.cover?.src) : [];
   const priceLabel = (p: (typeof packages)[number]) => {
     const pr = formatPrice(p.price);
     return [pr.prefix, pr.main, pr.suffix].filter(Boolean).join(" ") + (p.price.amount !== null ? IVA_LABEL : "");
@@ -137,8 +142,10 @@ export default async function LineaPage({ params }: Props) {
       {isMarketing && <MarketingStrategy />}
       {isMarketing && <PackageQuiz pkgs={quizPkgs} />}
 
+      {isRealEstate && <RealEstateGuide packages={packages} />}
+
       {/* Guía por fase de crecimiento */}
-      {!isMarketing && (
+      {!isMarketing && !isRealEstate && (
       <section className="surf-cream pb-8 pt-20">
         <div className="mx-auto max-w-6xl px-6">
           <SectionTitle
@@ -275,6 +282,28 @@ export default async function LineaPage({ params }: Props) {
             <div className="columns-2 gap-3 sm:gap-6 lg:columns-3">
               {projects.slice(0, 3).map((p) => (
                 <ProjectCard key={p.slug} project={p} lineNames={lineNames} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {gallery.length > 0 && (
+        <section className="surf-navy py-20">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionTitle
+              dark
+              eyebrow="Portafolio"
+              title="Propiedades y tomas con dron"
+              action={
+                <Link href="/portafolio" className="text-sm font-semibold text-teal hover:text-cream">
+                  Ver todo el portafolio →
+                </Link>
+              }
+            />
+            <div className="columns-2 gap-3 sm:gap-5 lg:columns-3">
+              {gallery.map((g) => (
+                <NaturalImage key={g.src} img={g} sizes="(min-width: 1024px) 360px, 50vw" className="mb-3 break-inside-avoid rounded-card sm:mb-5" />
               ))}
             </div>
           </div>

@@ -9,13 +9,14 @@ type Tone = "navy" | "teal" | "magenta";
 // Mosaico: tarjetas de distinto ancho. Cada foto ocupa todo el ancho de su tarjeta, de borde a borde
 // y en su proporción original, así que la tarjeta toma la forma de la foto (sin franjas vacías).
 // "banner": en escritorio, foto a la izquierda en su tamaño natural y texto al lado.
-const layout: Record<string, { span: string; banner?: boolean; tone: Tone }> = {
+const layout: Record<string, { span: string; banner?: boolean; maxHeight?: number; tone: Tone }> = {
   "marketing-digital": { span: "sm:col-span-2", tone: "teal" },
   "videos-para-redes-sociales": { span: "", tone: "navy" },
   "modelos-contenido-organico": { span: "", tone: "navy" },
   "fotografia-de-producto": { span: "", tone: "magenta" },
   "optimizacion-procesos": { span: "sm:col-span-2", tone: "navy" },
   "trafficker-digital": { span: "", tone: "teal" },
+  "fotografia-video-inmobiliario": { span: "sm:col-span-2 lg:col-span-4", banner: true, maxHeight: 380, tone: "teal" },
   "diseno-web": { span: "sm:col-span-2 lg:col-span-4", banner: true, tone: "navy" },
 };
 const ORDER = Object.keys(layout);
@@ -58,12 +59,13 @@ export default function KeyServices({ lines }: { lines: ServiceLine[] }) {
               <Link
                 key={l.slug}
                 href={lineHref(l.slug)}
-                className={`spot spot-light edge group flex overflow-hidden transition duration-300 hover:-translate-y-1 rounded-block ${tone.card} ${cfg.span} ${layoutClass(compact, side, !!cfg.banner)}`}
+                className={`spot spot-light edge group flex overflow-hidden transition duration-300 hover:-translate-y-1 rounded-block ${tone.card} ${cfg.span} ${cfg.maxHeight ? "flex-col sm:flex-row sm:items-center" : layoutClass(compact, side, !!cfg.banner)}`}
               >
                 {l.cover && (
-                  <div className={imageClass(compact, side, !!cfg.banner)}>
+                  <div className={cfg.maxHeight ? "sm:w-1/2 sm:shrink-0 lg:w-[380px]" : imageClass(compact, side, !!cfg.banner)}>
                     <NaturalImage
                       img={l.cover}
+                      maxHeight={cfg.maxHeight}
                       sizes={
                         cfg.banner
                           ? "(min-width: 1024px) 760px, 100vw"

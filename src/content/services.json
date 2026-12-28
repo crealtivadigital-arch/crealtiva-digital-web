@@ -117,7 +117,7 @@
       "order": 1,
       "cover": {
         "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/equipo-crealtiva-estudio.webp",
-        "alt": "Equipo de Crealtiva Digital"
+        "alt": "Estrategas de Crealtiva Digital planificando contenido"
       },
       "visible": true
     },
@@ -353,8 +353,8 @@
             }
           },
           {
-            "name": "Arquitectura y real estate",
-            "detail": "Fotografía de espacios comerciales, oficinas y propiedades, con ángulos amplios y corrección de líneas.",
+            "name": "Arquitectura y espacios comerciales",
+            "detail": "Fotografía de locales, oficinas y espacios comerciales, con ángulos amplios y corrección de líneas. Para vender una propiedad están los paquetes de Fotografía y Video Inmobiliario.",
             "price": {
               "amount": null,
               "currency": "USD",
@@ -391,6 +391,119 @@
       "cover": {
         "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392815/produccion-fotos.webp",
         "alt": "Set de fotografía de producto con iluminación de estudio"
+      },
+      "visible": true
+    },
+    {
+      "slug": "fotografia-video-inmobiliario",
+      "name": "Fotografía y Video Inmobiliario",
+      "tagline": "Muestra la propiedad antes de la visita",
+      "summary": "Dron, fotografías y video para vender terrenos, departamentos y casas en Quito, con modelo y recorrido virtual 360 opcionales.",
+      "intro": "Producimos el material para vender tu propiedad: tomas con dron, fotografías, video para anuncios y recorrido virtual 360. Tres paquetes con precio por propiedad, según lo que vendes.",
+      "keyPoints": [
+        "Tomas con dron en todos los paquetes",
+        "Videos para anuncios y para compartir con interesados",
+        "Modelo que presenta la propiedad a cámara",
+        "Recorrido virtual 360 para compartir por enlace"
+      ],
+      "highlights": [
+        {
+          "value": "Desde $90",
+          "label": "Por propiedad"
+        },
+        {
+          "value": "Dron",
+          "label": "Incluido en todos"
+        },
+        {
+          "value": "360",
+          "label": "Recorrido virtual"
+        },
+        {
+          "value": "Quito",
+          "label": "Cobertura"
+        }
+      ],
+      "alwaysIncluded": [
+        {
+          "title": "Tomas con dron",
+          "detail": "La propiedad y su entorno vistos desde el aire."
+        },
+        {
+          "title": "Fotografías",
+          "detail": "Imágenes de la propiedad para tus publicaciones."
+        },
+        {
+          "title": "Filmación del espacio",
+          "detail": "Interiores y exteriores según el tipo de propiedad."
+        },
+        {
+          "title": "Video promocional",
+          "detail": "Pensado para atraer compradores y visitas."
+        }
+      ],
+      "process": [],
+      "extras": null,
+      "conditions": [
+        {
+          "title": "Precio por propiedad",
+          "detail": "Cada paquete cubre una propiedad ubicada en Quito."
+        },
+        {
+          "title": "Fuera de Quito",
+          "detail": "Tiene un recargo adicional según la zona. Escríbenos la ubicación y te lo confirmamos."
+        },
+        {
+          "title": "Imagen del modelo",
+          "detail": "Se usa solo para promocionar esa propiedad. No se puede usar en otra ni replicar o modificar con IA."
+        },
+        {
+          "title": "Recorrido virtual 360",
+          "detail": "El enlace para compartir se mantiene activo por 6 meses."
+        },
+        {
+          "title": "Anuncios",
+          "detail": "Los paquetes entregan el material. El presupuesto de pauta y la gestión de campañas se contratan aparte, en Trafficker Digital."
+        },
+        {
+          "title": "Medidas y planos",
+          "detail": "No incluimos toma de medidas, topografía ni planos."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "¿Qué paquete me conviene?",
+          "a": "Esencial para terrenos y departamentos estándar de una planta; Estándar para casas y departamentos grandes; Completo para casas y propiedades de alto valor que necesitan modelo y recorrido 360."
+        },
+        {
+          "q": "¿El precio es por propiedad?",
+          "a": "Sí. Cada paquete cubre una propiedad ubicada en Quito."
+        },
+        {
+          "q": "¿Trabajan fuera de Quito?",
+          "a": "Sí, con un recargo adicional según la zona. Envíanos la ubicación y te confirmamos el valor."
+        },
+        {
+          "q": "¿Qué diferencia hay entre los dos videos?",
+          "a": "El promocional está hecho para anuncios y busca atraer interesados. El explicativo es más extenso y sirve para compartirlo con quien ya preguntó por la propiedad."
+        },
+        {
+          "q": "¿Puedo presentar yo la propiedad en el video?",
+          "a": "Sí. En el paquete Estándar el vendedor puede presentarla. Si prefieres un modelo que hable a cámara, está incluido en el Completo y se puede agregar al Esencial y al Estándar."
+        },
+        {
+          "q": "¿Puedo agregar el recorrido virtual 360?",
+          "a": "Sí, como complemento en Esencial y Estándar. El Completo ya lo incluye."
+        },
+        {
+          "q": "¿También publican los anuncios?",
+          "a": "Los paquetes no incluyen pauta ni gestión de campañas. Puedes contratarlas en nuestra línea de Trafficker Digital."
+        }
+      ],
+      "order": 5,
+      "cover": {
+        "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1782262350/produccion_y_experiencias_10_j6zt7h.jpg",
+        "alt": "Familia sentada frente a su casa nueva en una sesión inmobiliaria de Crealtiva"
       },
       "visible": true
     },
@@ -472,7 +585,7 @@
           "a": "Las campañas necesitan al menos 2 a 3 semanas para que el algoritmo aprenda y optimice."
         }
       ],
-      "order": 5,
+      "order": 6,
       "cover": {
         "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1798408436/Crealtiva-digital/sitio/estratega-tablet.webp",
         "alt": "Especialista de pauta digital revisando campañas"
@@ -540,7 +653,7 @@
           "a": "Para carrito y pagos en línea necesitas un sistema a medida; las webs estándar captan clientes por formulario y WhatsApp."
         }
       ],
-      "order": 6,
+      "order": 7,
       "cover": {
         "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392827/ecommerce.jpg",
         "alt": "Tienda online en laptop y celular"
@@ -608,7 +721,7 @@
           "a": "Si tu software tiene API o webhooks, podemos integrarlo. Si no, evaluamos alternativas en el diagnóstico inicial."
         }
       ],
-      "order": 7,
+      "order": 8,
       "cover": {
         "src": "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392829/portada-paginas-web.jpg",
         "alt": "Equipo trabajando con herramientas digitales"
@@ -747,6 +860,20 @@
               "mode": "fijo"
             }
           }
+        },
+        {
+          "text": "Gestión de LinkedIn",
+          "solution": {
+            "type": "package",
+            "lineSlug": "marketing-digital",
+            "slug": "crealtiva-bite-linkedin",
+            "name": "Crealtiva Bite LinkedIn",
+            "price": {
+              "amount": 300,
+              "currency": "USD",
+              "mode": "mensual"
+            }
+          }
         }
       ],
       "idealFor": [],
@@ -858,7 +985,7 @@
         },
         {
           "name": "1 Campaña de Ads TikTok",
-          "detail": "Configuración y optimización de una campaña publicitaria en Meta Ads, con el contenido ya generado en el plan mensual",
+          "detail": "Configuración y optimización de una campaña publicitaria en TikTok Ads, con el contenido ya generado en el plan mensual",
           "price": {
             "amount": 90,
             "currency": "USD",
@@ -953,7 +1080,7 @@
       "addons": [
         {
           "name": "Reposteo a Instagram",
-          "detail": "Republicación de contenido con su descripción y hashtags para Instagram de los videos generados para TikTok",
+          "detail": "Republicación de contenido con su descripción y hashtags para Instagram de los videos generados para LinkedIn",
           "price": {
             "amount": 50,
             "currency": "USD",
@@ -1771,7 +1898,7 @@
       "lineSlug": "trafficker-digital",
       "name": "Meta Ads Pro Crecimiento",
       "badge": "Meta Ads",
-      "summary": "Campaña enfocada en un objetivo directo: conversaciones a WhatsApp o clientes potenciales. Setup de audiencias y calibración técnica base.",
+      "summary": "2 campañas: una para conseguir clientes potenciales y otra para dar a conocer tu marca. Incluye setup de audiencias y calibración técnica.",
       "includes": [
         "La gestión y creación de una 2 campaña en Meta Ads",
         "2 Video + 4 Gráficas estáticas",
@@ -2385,6 +2512,280 @@
       "order": 4,
       "stage": "crecimiento",
       "solves": "Quieres llegar a la audiencia de un influencer con contenido auténtico."
+    },
+    {
+      "slug": "inmobiliario-esencial",
+      "lineSlug": "fotografia-video-inmobiliario",
+      "name": "Inmobiliario Esencial",
+      "tagline": "Terrenos y departamentos",
+      "summary": "Tomas con dron, fotografías y un video promocional para atraer compradores y visitas a tu terreno o departamento.",
+      "includes": [
+        "1 propiedad en Quito",
+        "Tomas con dron",
+        "Fotografías del terreno o departamento",
+        "Filmación del espacio (interior, si es departamento)",
+        "1 video promocional de venta"
+      ],
+      "excludes": [
+        {
+          "text": "Toma de medidas, topografía o planos"
+        },
+        {
+          "text": "Video explicativo",
+          "solution": {
+            "type": "package",
+            "lineSlug": "fotografia-video-inmobiliario",
+            "slug": "inmobiliario-estandar",
+            "name": "Inmobiliario Estándar",
+            "price": {
+              "amount": 135,
+              "currency": "USD",
+              "mode": "fijo"
+            }
+          }
+        },
+        {
+          "text": "Modelo o presentador (se puede agregar)",
+          "solution": {
+            "type": "addon",
+            "name": "Modelo que habla a cámara",
+            "price": {
+              "amount": 60,
+              "currency": "USD",
+              "mode": "fijo"
+            }
+          }
+        },
+        {
+          "text": "Recorrido virtual 360 (se puede agregar)",
+          "solution": {
+            "type": "addon",
+            "name": "Recorrido virtual 360",
+            "price": {
+              "amount": 60,
+              "currency": "USD",
+              "mode": "fijo"
+            }
+          }
+        },
+        {
+          "text": "Traslado fuera de Quito: tiene un recargo adicional según la zona"
+        }
+      ],
+      "idealFor": [
+        "Terrenos en venta",
+        "Departamentos estándar de una planta"
+      ],
+      "details": [
+        {
+          "label": "Precio",
+          "value": "Por propiedad"
+        },
+        {
+          "label": "Zona",
+          "value": "Quito"
+        },
+        {
+          "label": "Video",
+          "value": "1 video"
+        }
+      ],
+      "addons": [
+        {
+          "name": "Modelo que habla a cámara",
+          "detail": "Un modelo presenta la propiedad en el video. Su imagen se usa solo para promocionar ese inmueble: no se puede usar en otro ni replicar con IA.",
+          "price": {
+            "amount": 60,
+            "currency": "USD",
+            "mode": "fijo"
+          }
+        },
+        {
+          "name": "Recorrido virtual 360",
+          "detail": "Recorrido 360 de la propiedad para compartir con los interesados, con enlace activo por 6 meses.",
+          "price": {
+            "amount": 60,
+            "currency": "USD",
+            "mode": "fijo"
+          }
+        }
+      ],
+      "price": {
+        "amount": 90,
+        "currency": "USD",
+        "mode": "fijo"
+      },
+      "featured": false,
+      "order": 1,
+      "stage": "arranque",
+      "solves": "Tu terreno o departamento no destaca entre los anuncios y recibe pocas consultas."
+    },
+    {
+      "slug": "inmobiliario-estandar",
+      "lineSlug": "fotografia-video-inmobiliario",
+      "name": "Inmobiliario Estándar",
+      "tagline": "Casas y departamentos grandes",
+      "summary": "Tomas con dron, fotografías y dos videos: uno para anuncios y otro explicativo para compartir con los interesados.",
+      "includes": [
+        "1 propiedad en Quito",
+        "Tomas con dron",
+        "Fotografías de la propiedad",
+        "Filmación de interiores y exteriores",
+        "1 video promocional para anuncios (ads)",
+        "1 video explicativo extendido para compartir con interesados",
+        "El vendedor puede presentar la propiedad en el video"
+      ],
+      "excludes": [
+        {
+          "text": "Modelo o presentador (se puede agregar)",
+          "solution": {
+            "type": "addon",
+            "name": "Modelo que habla a cámara",
+            "price": {
+              "amount": 60,
+              "currency": "USD",
+              "mode": "fijo"
+            }
+          }
+        },
+        {
+          "text": "Recorrido virtual 360 (se puede agregar)",
+          "solution": {
+            "type": "addon",
+            "name": "Recorrido virtual 360",
+            "price": {
+              "amount": 60,
+              "currency": "USD",
+              "mode": "fijo"
+            }
+          }
+        },
+        {
+          "text": "Pauta publicitaria ni gestión de campañas",
+          "solution": {
+            "type": "line",
+            "lineSlug": "trafficker-digital",
+            "name": "Trafficker Digital",
+            "fromPrice": 110
+          }
+        },
+        {
+          "text": "Traslado fuera de Quito: tiene un recargo adicional según la zona"
+        }
+      ],
+      "idealFor": [
+        "Casas estándar",
+        "Departamentos grandes"
+      ],
+      "details": [
+        {
+          "label": "Precio",
+          "value": "Por propiedad"
+        },
+        {
+          "label": "Zona",
+          "value": "Quito"
+        },
+        {
+          "label": "Video",
+          "value": "2 videos"
+        }
+      ],
+      "addons": [
+        {
+          "name": "Modelo que habla a cámara",
+          "detail": "Un modelo presenta la propiedad en el video. Su imagen se usa solo para promocionar ese inmueble: no se puede usar en otro ni replicar con IA.",
+          "price": {
+            "amount": 60,
+            "currency": "USD",
+            "mode": "fijo"
+          }
+        },
+        {
+          "name": "Recorrido virtual 360",
+          "detail": "Recorrido 360 de la propiedad para compartir con los interesados, con enlace activo por 6 meses.",
+          "price": {
+            "amount": 60,
+            "currency": "USD",
+            "mode": "fijo"
+          }
+        }
+      ],
+      "price": {
+        "amount": 135,
+        "currency": "USD",
+        "mode": "fijo"
+      },
+      "featured": false,
+      "order": 2,
+      "stage": "crecimiento",
+      "solves": "Los interesados piden más información y necesitas mostrarles la casa completa antes de la visita."
+    },
+    {
+      "slug": "inmobiliario-completo",
+      "lineSlug": "fotografia-video-inmobiliario",
+      "name": "Inmobiliario Completo",
+      "tagline": "Casas y propiedades de alto valor",
+      "summary": "Todo incluido: tomas con dron, fotografías, dos videos, modelo que presenta la propiedad y recorrido virtual 360.",
+      "includes": [
+        "1 propiedad en Quito",
+        "Tomas con dron",
+        "Fotografías de la propiedad",
+        "Filmación de interiores y exteriores",
+        "1 video promocional para anuncios (ads)",
+        "1 video explicativo extendido para compartir con interesados",
+        "Modelo que presenta la propiedad a cámara",
+        "Recorrido virtual 360 con enlace activo por 6 meses",
+        "Derechos de imagen del modelo solo para promocionar esta propiedad"
+      ],
+      "excludes": [
+        {
+          "text": "Uso de la imagen del modelo en otras propiedades"
+        },
+        {
+          "text": "Replicación o modificación de la imagen del modelo con IA"
+        },
+        {
+          "text": "Pauta publicitaria ni gestión de campañas",
+          "solution": {
+            "type": "line",
+            "lineSlug": "trafficker-digital",
+            "name": "Trafficker Digital",
+            "fromPrice": 110
+          }
+        },
+        {
+          "text": "Traslado fuera de Quito: tiene un recargo adicional según la zona"
+        }
+      ],
+      "idealFor": [
+        "Casas",
+        "Propiedades de alto valor"
+      ],
+      "details": [
+        {
+          "label": "Precio",
+          "value": "Por propiedad"
+        },
+        {
+          "label": "Zona",
+          "value": "Quito"
+        },
+        {
+          "label": "Video",
+          "value": "2 videos + recorrido 360"
+        }
+      ],
+      "addons": [],
+      "price": {
+        "amount": 190,
+        "currency": "USD",
+        "mode": "fijo"
+      },
+      "featured": false,
+      "order": 3,
+      "stage": "consolidacion",
+      "solves": "Tu propiedad es de alto valor y necesita una presentación a su altura."
     },
     {
       "slug": "identidad-institucional",

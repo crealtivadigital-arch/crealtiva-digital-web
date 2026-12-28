@@ -13,6 +13,7 @@ import KeySlider from "@/components/marketing/KeySlider";
 import { keySlides, pitches } from "@/content/marketing";
 import { IVA_LABEL, STAGES } from "@/lib/content/format";
 import { formatPrice, getPackage, getPackages, getProjects, getServiceLine, getServiceLines } from "@/lib/content";
+import { REAL_ESTATE_LINE } from "@/lib/content/links";
 import { IVA_ACTIVO, wa } from "@/lib/constants";
 
 type Props = { params: Promise<{ linea: string; paquete: string }> };
@@ -53,7 +54,10 @@ export default async function PaquetePage({ params }: Props) {
     projects[0]?.cover ??
     (line.slug === "marketing-digital"
       ? { src: "https://res.cloudinary.com/dhua4dpza/image/upload/v1792392806/creacion-d-econtenido.webp", alt: "Creadora de contenido grabando un video en un restaurante" }
-      : undefined);
+      : line.slug === REAL_ESTATE_LINE
+        ? { src: "https://res.cloudinary.com/dhua4dpza/image/upload/v1782262346/drone_4_catmuf.jpg", alt: "Conjunto de casas visto desde un dron" }
+        : undefined);
+  const showStage = line.slug !== REAL_ESTATE_LINE;
   const price = formatPrice(pkg.price);
   const quote = wa(`Hola, quiero cotizar el paquete "${pkg.name}" (${line.name}) con Crealtiva Digital.`);
 
@@ -100,7 +104,7 @@ export default async function PaquetePage({ params }: Props) {
           {/* Detalle (min-w-0: el slider no debe ensanchar la columna en celular) */}
           <div className="min-w-0 space-y-8">
             <div className="flex flex-wrap items-center gap-3">
-              <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STAGES[pkg.stage].tone}`}>{STAGES[pkg.stage].label}</span>
+              {showStage && <span className={`rounded-full px-3 py-1 text-xs font-semibold ${STAGES[pkg.stage].tone}`}>{STAGES[pkg.stage].label}</span>}
               {pkg.tagline && <p className="text-lg font-semibold text-teal">{pkg.tagline}</p>}
             </div>
             <p className="-mt-4 text-lg font-light leading-relaxed text-navy/70">{pkg.summary}</p>
@@ -111,7 +115,7 @@ export default async function PaquetePage({ params }: Props) {
                 <div className="rounded-card border-l-4 border-magenta bg-magenta/[0.05] px-6 py-5">
                   <p className="text-xs font-semibold uppercase tracking-widest text-magenta">Qué resuelve</p>
                   <p className="mt-1 text-lg text-navy/80">{pkg.solves}</p>
-                  <p className="mt-2 text-sm font-light text-navy/55">{STAGES[pkg.stage].description}</p>
+                  {showStage && <p className="mt-2 text-sm font-light text-navy/55">{STAGES[pkg.stage].description}</p>}
                 </div>
                 {pkg.idealFor.length > 0 && (
                   <div>
