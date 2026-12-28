@@ -9,8 +9,13 @@ import { lineHref } from "@/lib/content/links";
 // en un barrio distinto. La ilustración es una sola escena que se transforma en cada lámina;
 // el texto se desplaza en horizontal. Avanza solo cada 5 s. El primer cambio ocurre siempre,
 // para que quien llega vea cómo funciona; desde ahí, el mouse encima lo pausa.
+// En pantallas táctiles se cambia de lámina deslizando, y en celular un botón activa la voz:
+// un audio corto por lámina con la idea central (no lee el texto). Con la voz activa, la lámina
+// avanza cuando termina su audio. Guion y voz: ver src/content/ciudad-audios.md
 
 const INTERVAL = 5000;
+const SWIPE_MIN = 45; // px que hay que deslizar para cambiar de lámina
+const audioSrc = (i: number) => `/audio/ciudad/${i + 1}.mp3`;
 
 type IconName = "user" | "globe" | "network" | "chat" | "sparkle" | "calendar" | "megaphone" | "heart" | "rocket";
 
@@ -142,22 +147,110 @@ export default function DigitalCityStory() {
   // La pausa por mouse/foco solo aplica después del primer cambio de lámina.
   const paused = hovering && advanced;
 
+  // Voz. Un solo <audio>: iOS solo deja cambiar de pista sin otro toque si es el mismo elemento.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [voice, setVoice] = useState(false);
+  const [audioMs, setAudioMs] = useState(0);
+
+  const playSlide = (i: number) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    setAudioMs(0);
+    audio.src = audioSrc(i);
+    audio.play().catch((e: DOMException) => {
+      // AbortError: se cambió de lámina antes de que empezara; la siguiente ya está sonando
+      if (e.name !== "AbortError") setVoice(false);
+    });
+  };
+
+  const toggleVoice = () => {
+    if (voice) {
+      audioRef.current?.pause();
+      setVoice(false);
+    } else {
+      setVoice(true);
+      playSlide(active);
+    }
+  };
+
+  const onAudioEnded = () => {
+    if (active === slides.length - 1) setVoice(false);
+    else go(active + 1);
+  };
+
+  // La voz se apaga si la sección sale de la pantalla o se cambia de pestaña/app
   useEffect(() => {
-    if (paused || reduced) return;
+    const el = rootRef.current;
+    if (!voice || !el) return;
+    const stop = () => {
+      audioRef.current?.pause();
+      setVoice(false);
+    };
+    const onHide = () => document.hidden && stop();
+    const io = new IntersectionObserver(([e]) => !e.isIntersecting && stop());
+    io.observe(el);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, [voice]);
+
+  // Deslizar con el dedo. touch-action: pan-y deja el scroll vertical al navegador.
+  const [drag, setDrag] = useState<number | null>(null);
+  const start = useRef<{ id: number; x: number } | null>(null);
+
+  const swipe = {
+    onPointerDown: (e: React.PointerEvent) => {
+      if (e.pointerType === "mouse" || !e.isPrimary) return;
+      start.current = { id: e.pointerId, x: e.clientX };
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+      if (start.current?.id !== e.pointerId) return;
+      const dx = e.clientX - start.current.x;
+      if (drag === null) {
+        if (Math.abs(dx) < 8) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+      }
+      setDrag(dx);
+    },
+    onPointerUp: (e: React.PointerEvent) => {
+      if (start.current?.id !== e.pointerId) return;
+      const dx = e.clientX - start.current.x;
+      start.current = null;
+      setDrag(null);
+      if (Math.abs(dx) < SWIPE_MIN) return;
+      setSwiped(true);
+      go(active + (dx < 0 ? 1 : -1));
+    },
+    onPointerCancel: () => {
+      start.current = null;
+      setDrag(null);
+    },
+  };
+  const dragging = drag !== null;
+  const [swiped, setSwiped] = useState(false); // ya conoce el gesto: se quita la pista
+
+  useEffect(() => {
+    if (paused || reduced || voice || dragging) return;
     const t = setTimeout(() => {
       setActive((a) => (a + 1) % slides.length);
       setAdvanced(true);
     }, INTERVAL);
     return () => clearTimeout(t);
-  }, [active, paused, reduced]);
+  }, [active, paused, reduced, voice, dragging]);
 
   const go = (i: number) => {
-    setActive((i + slides.length) % slides.length);
+    const next = (i + slides.length) % slides.length;
+    setActive(next);
     setAdvanced(true);
+    if (voice) playSlide(next);
   };
 
   return (
     <div
+      ref={rootRef}
       className="overflow-hidden rounded-[2.5rem] bg-white/[0.04] ring-1 ring-white/10 md:grid md:grid-cols-2"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
@@ -166,15 +259,49 @@ export default function DigitalCityStory() {
       aria-roledescription="carrusel"
     >
       {/* Ilustración */}
-      <div className="relative m-3 flex min-w-0 items-center justify-center overflow-hidden rounded-[2rem] city-panel p-2 pt-9 md:p-6 md:pt-12">
+      <div {...swipe} className="relative m-3 flex min-w-0 touch-pan-y select-none items-center justify-center overflow-hidden rounded-[2rem] city-panel p-2 pt-14 md:p-6 md:pt-12">
         <span className="absolute left-4 top-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] md:left-5 md:top-5 md:px-3 md:py-1 md:text-[11px] font-semibold text-cream/85">
           <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
             <circle cx="12" cy="12" r="3" />
           </svg>
-          Ejemplo visual · una metáfora
+          <span>
+            Ejemplo visual<span className="hidden md:inline"> · una metáfora</span>
+          </span>
         </span>
-        <CityScene step={active} reduced={reduced} />
+        <div
+          className={`flex w-full justify-center ${dragging ? "" : "transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+          style={{ transform: `translateX(${(drag ?? 0) * 0.35}px)` }}
+        >
+          <CityScene step={active} reduced={reduced} />
+        </div>
+
+        {/* Solo celular: voz y pista del gesto */}
+        <audio
+          ref={audioRef}
+          preload="none"
+          onLoadedMetadata={(e) => setAudioMs(e.currentTarget.duration * 1000)}
+          onEnded={onAudioEnded}
+        />
+        <button
+          type="button"
+          onClick={toggleVoice}
+          aria-pressed={voice}
+          aria-label={voice ? "Detener la explicación en audio" : "Escuchar la explicación en audio"}
+          className={`absolute right-2.5 top-2.5 z-10 inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-cream transition-colors md:hidden ${
+            voice ? "bg-magenta" : "bg-teal"
+          }`}
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {voice ? <path d="M9 6v12M15 6v12" /> : <path d="M4 10v4h3l5 4V6L7 10zM15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11" />}
+          </svg>
+          {voice ? "Detener" : "Escuchar"}
+        </button>
+        {!swiped && (
+          <span aria-hidden className="pointer-events-none absolute bottom-6 left-4 z-10 text-[11px] font-semibold text-cream/70 md:hidden">
+            ‹ Desliza ›
+          </span>
+        )}
       </div>
 
       {/* Texto */}
@@ -184,13 +311,14 @@ export default function DigitalCityStory() {
         </p>
 
         <div
-          className="mt-3 overflow-hidden transition-[height] duration-500 md:mt-6"
+          {...swipe}
+          className="mt-3 touch-pan-y overflow-hidden transition-[height] duration-500 md:mt-6"
           style={{ height: trackHeight }}
           aria-live={paused ? "polite" : "off"}
         >
           <div
-            className="flex items-start transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
-            style={{ transform: `translateX(-${active * 100}%)` }}
+            className={`flex items-start ${dragging ? "" : "transition-transform duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)]"}`}
+            style={{ transform: `translateX(calc(-${active * 100}% + ${drag ?? 0}px))` }}
           >
             {slides.map((s, i) => (
               <div
@@ -273,12 +401,13 @@ export default function DigitalCityStory() {
         <div className="mt-auto pt-4 md:pt-8">
           <div className="h-0.5 overflow-hidden rounded-full bg-white/10">
             <div
-              key={`${active}-${paused}`}
+              key={`${active}-${paused}-${voice}-${audioMs}`}
               className="h-full origin-left bg-gradient-to-r from-teal to-magenta"
               style={{
-                animation: reduced ? "none" : `story-progress ${INTERVAL}ms linear forwards`,
-                animationPlayState: paused ? "paused" : "running",
-                transform: reduced ? "scaleX(0)" : undefined,
+                // Con la voz activa la barra dura lo que dura el audio
+                animation: reduced || (voice && !audioMs) ? "none" : `story-progress ${voice ? audioMs : INTERVAL}ms linear forwards`,
+                animationPlayState: paused && !voice ? "paused" : "running",
+                transform: reduced || (voice && !audioMs) ? "scaleX(0)" : undefined,
               }}
             />
           </div>
